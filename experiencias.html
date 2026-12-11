@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestras experiencias · Del Barrio al Universo</title>
+<meta name="description" content="Portafolio de experiencias de divulgación científica de Del Barrio al Universo: caravanas, talleres, ferias, festivales y observación astronómica en distintas sedes.">
+<link rel="icon" href="img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-pagina="experiencias">
+<div id="menu"></div>
+<script src="assets/canales.js"></script>
+<script src="assets/mascota.js"></script>
+<script src="assets/sitio.js"></script>
+<header class="pagina compacta">
+  <canvas class="constelacion" aria-hidden="true"></canvas>
+  <svg class="anillo-dec" viewBox="0 0 620 300" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#FDA504"/><stop offset="1" stop-color="#FD6011"/></linearGradient></defs>
+    <ellipse cx="310" cy="150" rx="290" ry="80" fill="none" stroke="url(#ga)" stroke-width="12"/>
+    <circle r="9" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M20 150 A290 80 0 1 1 600 150 A290 80 0 1 1 20 150"/></circle>
+    <path class="destello" d="M560 30 q4 22 24 26 q-20 4 -24 26 q-4 -22 -24 -26 q20 -4 24 -26z" fill="#01BEC7"/></svg>
+  <div class="wrap">
+    <nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Inicio</a> / <span aria-current="page">Nuestras experiencias</span></nav>
+    <span class="ante">Nuestras experiencias</span>
+    <h1>Distintos barrios, un mismo universo.</h1>
+    <p class="lead">Desde espacios comunitarios hasta grandes encuentros científicos, compartimos experiencias que conectan personas, conocimientos y generaciones.</p>
+    <div data-exp-resumen></div>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80 L0 40 Q360 0 720 30 T1440 20 L1440 80Z" fill="#fff"/></svg>
+</header>
+
+<main id="contenido">
+<section id="presencia" class="exp-sec">
+  <div class="wrap">
+    <div class="exp-cab">
+      <span class="ante rv">Nuestra presencia</span>
+      <h2 class="rv t1">La ciencia llega a más comunidades</h2>
+    </div>
+    <div class="tr-rejilla" data-sedes data-variante="territorio" data-pagina="experiencias.html"></div>
+  </div>
+</section>
+
+<section id="destacadas" class="exp-sec nube">
+  <div class="wrap">
+    <div class="exp-cab">
+      <span class="ante rv">Momentos que nos inspiran</span>
+      <h2 class="rv t1">Experiencias destacadas</h2>
+    </div>
+    <div class="dx-rejilla" data-destacadas-editorial></div>
+  </div>
+</section>
+
+<section id="portafolio" class="exp-sec">
+  <div class="wrap">
+    <div class="exp-cab">
+      <span class="ante rv">Portafolio</span>
+      <h2 class="rv t1">Explora nuestras experiencias</h2>
+    </div>
+    <div class="portafolio" data-portafolio data-con-programa data-buscador data-orden data-pagina-tam="9">
+      <noscript><p>Activa JavaScript para explorar y filtrar el portafolio de experiencias.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="exp-cierre">
+  <div class="wrap">
+    <div class="exp-cierre-caja rv">
+      <div>
+        <h2>¿Y si la próxima experiencia sucede en tu comunidad?</h2>
+        <p>Ayúdanos a llevar la ciencia a nuevos espacios y conectar con más personas.</p>
+      </div>
+      <div class="exp-cierre-btns">
+        <a class="btn btn-ambar" href="solicitud.html?interes=caravana">Solicita una caravana científica <span class="arrow">→</span></a>
+        <a class="btn btn-linea-claro" href="solicitud.html?interes=equipo">Forma parte del equipo</a>
+        <a class="btn btn-linea-claro" href="solicitud.html?interes=donar">Impulsa la ciencia comunitaria</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="pie"></div>
+<script src="assets/experiencias-datos.js"></script>
+<script src="assets/experiencias.js"></script>
+</body>
+</html>

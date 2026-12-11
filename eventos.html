@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Próximos eventos · Del Barrio al Universo</title>
+<meta name="description" content="Próximas caravanas científicas, talleres y observaciones astronómicas de Del Barrio al Universo.">
+<link rel="icon" href="img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-pagina="eventos">
+<div id="menu"></div>
+<script src="assets/canales.js"></script>
+<script src="assets/mascota.js"></script>
+<script src="assets/sitio.js"></script>
+<script src="assets/experiencias-datos.js"></script>
+<script src="assets/eventos.js"></script>
+<header class="pagina">
+  <canvas class="constelacion" aria-hidden="true"></canvas>
+  <svg class="anillo-dec" viewBox="0 0 620 300" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#FDA504"/><stop offset="1" stop-color="#FD6011"/></linearGradient></defs>
+    <ellipse cx="310" cy="150" rx="290" ry="80" fill="none" stroke="url(#ga)" stroke-width="12"/>
+    <circle r="9" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M20 150 A290 80 0 1 1 600 150 A290 80 0 1 1 20 150"/></circle>
+    <path class="destello" d="M560 30 q4 22 24 26 q-20 4 -24 26 q-4 -22 -24 -26 q20 -4 24 -26z" fill="#01BEC7"/></svg>
+  <div class="wrap">
+    <div class="migas"><a href="index.html">Inicio</a> / Próximos eventos</div>
+    <span class="ante">Próximos eventos</span>
+    <h1>La ciencia va a tu barrio</h1>
+    <p class="lead">Caravanas científicas, talleres, observaciones astronómicas y encuentros de nuestros tres programas. Agrégalos a tu calendario y compártelos con tu comunidad.</p>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80 L0 40 Q360 0 720 30 T1440 20 L1440 80Z" fill="#fff"/></svg>
+</header>
+<section>
+  <div class="wrap">
+    <div class="ev-filtros">
+      <div data-eventos-programa="evLista"></div>
+      <div data-eventos-sede="evLista"></div>
+    </div>
+    <div class="eventos" id="evLista"></div>
+  </div>
+</section>
+<div id="pie"></div>
+</body>
+</html>

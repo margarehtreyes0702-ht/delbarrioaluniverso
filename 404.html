@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página no encontrada · Del Barrio al Universo</title>
+<meta name="description" content="">
+<link rel="icon" href="img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-pagina="">
+<script>
+{const p=decodeURIComponent(location.pathname).toLowerCase();
+ const m=[['zócalo','experiencia.html?id=2026-07-31-zocalo-neuro'],['zocalo','experiencia.html?id=2026-07-31-zocalo-neuro'],['experiencias','experiencias.html'],['qué-hacemos','que-hacemos.html'],['que-hacemos','que-hacemos.html'],['nuestro-camino','nuestro-camino.html'],['inicio','index.html']];
+ const r=m.find(([k])=>p.includes(k)); if(r) location.replace('/'+r[1]);}
+</script>
+<div id="menu"></div>
+<script src="/assets/canales.js"></script>
+<script src="/assets/mascota.js"></script>
+<script src="/assets/sitio.js"></script>
+<header class="pagina">
+  <canvas class="constelacion" aria-hidden="true"></canvas>
+  <svg class="anillo-dec" viewBox="0 0 620 300" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#FDA504"/><stop offset="1" stop-color="#FD6011"/></linearGradient></defs>
+    <ellipse cx="310" cy="150" rx="290" ry="80" fill="none" stroke="url(#ga)" stroke-width="12"/>
+    <circle r="9" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M20 150 A290 80 0 1 1 600 150 A290 80 0 1 1 20 150"/></circle>
+    <path class="destello" d="M560 30 q4 22 24 26 q-20 4 -24 26 q-4 -22 -24 -26 q20 -4 24 -26z" fill="#01BEC7"/></svg>
+  <div class="wrap">
+    <div class="migas"><a href="/index.html">Inicio</a></div>
+    <span class="ante">Error 404</span>
+    <h1>Esta página se fue a explorar el universo</h1>
+    <p class="lead">No encontramos lo que buscabas. Vuelve al inicio para seguir explorando.</p>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80 L0 40 Q360 0 720 30 T1440 20 L1440 80Z" fill="#fff"/></svg>
+</header>
+<section style="text-align:center"><div id="tina404" style="width:160px;margin:0 auto 20px"></div><script>if(window.DBU_MASCOTA)document.getElementById('tina404').innerHTML=DBU_MASCOTA()</script><a class="btn btn-cosmos" href="/index.html">Volver al inicio <span class="arrow">→</span></a></section>
+<div id="pie"></div>
+</body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enlaces · Del Barrio al Universo</title>
+<meta name="description" content="Una iniciativa de divulgación científica comunitaria. Síguenos para enterarte de nuestros eventos. Únete como participante, tallerista o patrocinador.">
+<link rel="icon" href="img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+body{background:var(--cosmos)}
+.lt{position:relative;min-height:100vh;color:#fff;overflow:clip;padding:56px 20px 60px}
+.lt .caja{position:relative;z-index:2;max-width:520px;margin:0 auto;text-align:center}
+.tina-lt{position:absolute;right:-6px;top:-24px;width:96px;transform:rotate(8deg)}
+@media(max-width:560px){.tina-lt{width:78px;right:-4px;top:-30px}}
+.lt .caja{position:relative}
+.lt .logo{width:230px;margin:0 auto;opacity:0;animation:up .8s .1s forwards}
+.lt .bio{color:#c9d2ee;margin:18px auto 0;max-width:420px;font-size:16px;line-height:25px;opacity:0;animation:up .8s .25s forwards}
+.botones{display:grid;gap:14px;margin-top:32px}
+.bt{position:relative;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 18px;color:#fff;text-decoration:none;text-align:left;opacity:0;animation:up .7s forwards;transition:transform .25s,background .25s,border-color .25s}
+.bt:hover{transform:translateY(-3px) scale(1.01);background:rgba(255,255,255,.12);border-color:var(--c,var(--cian))}
+.bt svg{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--c,#01BEC7) 22%,transparent);color:var(--c,#01BEC7)}
+.bt b{display:block;font-family:'Poppins';font-weight:500;font-size:17px;line-height:22px}
+.bt small{display:block;color:#9aa6cc;font-size:13px;line-height:18px}
+.bt .fl{margin-left:auto;color:#9aa6cc;transition:transform .25s}
+.bt:hover .fl{transform:translateX(4px);color:#fff}
+.bt.principal{background:var(--ambar);border-color:var(--ambar);color:var(--cosmos)}
+.bt.principal small{color:rgba(6,26,79,.75)}
+.bt.principal svg{background:rgba(6,26,79,.12);color:var(--cosmos)}
+.bt.principal .fl{color:var(--cosmos)}
+.bt.principal:hover{background:#ffb627}
+.redes-lt{display:flex;justify-content:center;gap:12px;margin-top:30px}
+.redes-lt a{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:background .3s,transform .3s}
+.redes-lt a:hover{background:var(--tinaco);transform:translateY(-3px)}
+.redes-lt svg{width:22px;height:22px}
+.lt .pie-lt{margin-top:34px;color:#7f8bb3;font-size:13px}
+.lt .anillo-dec{position:absolute;left:50%;top:120px;width:760px;transform:translateX(-50%) rotate(-14deg);opacity:.35;pointer-events:none}
+</style>
+</head>
+<body data-pagina="enlaces">
+<main class="lt">
+  <canvas class="constelacion" aria-hidden="true"></canvas>
+  <svg class="anillo-dec" viewBox="0 0 620 300" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#FDA504"/><stop offset="1" stop-color="#FD6011"/></linearGradient></defs><ellipse cx="310" cy="150" rx="290" ry="80" fill="none" stroke="url(#ga)" stroke-width="10"/><circle r="8" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M20 150 A290 80 0 1 1 600 150 A290 80 0 1 1 20 150"/></circle></svg>
+  <div class="caja">
+    <div class="tina-lt" id="tinaLt"></div>
+    <img class="logo" src="img/logo-color-oscuro.svg" alt="Del Barrio al Universo">
+    <p class="bio">Una iniciativa de divulgación científica comunitaria. Síguenos para enterarte de nuestros eventos. Únete como participante, tallerista o patrocinador.</p>
+    <div class="botones" id="botones"></div>
+    <div class="redes-lt" id="redes"></div>
+    <p class="pie-lt">© 2026 Del Barrio al Universo · delbarrioaluniverso.org</p>
+  </div>
+</main>
+<script src="assets/canales.js"></script>
+<script src="assets/mascota.js"></script>
+<script>
+{
+  const C = Object.fromEntries(window.DBU_CANALES.map(c => [c.nombre, c]));
+  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const flecha = '<span class="fl">→</span>';
+  /* Botones de la página de enlaces: agrega, quita o reordena aquí */
+  const botones = [
+    { clase: 'principal', titulo: 'Lleva la ciencia más lejos', detalle: 'Pide una caravana, únete al equipo o dona', url: 'solicitud.html', icono: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3c3 2 5 5 5 9l-2 4H9l-2-4c0-4 2-7 5-9zM9 16l-2 4M15 16l2 4"/><circle cx="12" cy="10" r="2" fill="currentColor"/>') },
+    { titulo: 'Escríbenos por WhatsApp', detalle: '56 1839 5439', url: C['WhatsApp'].url, color: '#25D366', icono: C['WhatsApp'].icono },
+    { titulo: 'Canal de avisos en WhatsApp', detalle: 'Entérate de cada caravana', url: window.DBU_CANAL_WHATSAPP, color: '#25D366', icono: C['WhatsApp'].icono },
+    { titulo: 'Próximos eventos', detalle: 'Caravanas, talleres y observaciones', url: 'eventos.html', color: '#00A1AF', icono: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>') },
+    { titulo: 'Conoce el proyecto', detalle: 'delbarrioaluniverso.org', url: 'index.html', color: '#773FC0', icono: svg('<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-14 12 12)" fill="none" stroke="currentColor" stroke-width="2"/>') },
+    { titulo: 'Nuestras experiencias', detalle: 'Caravanas, talleres y encuentros', url: 'experiencias.html', color: '#FD6011', icono: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/>') }
+  ];
+  const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
+  document.getElementById('tinaLt').innerHTML = DBU_MASCOTA({ oscuro: true });
+  document.getElementById('botones').innerHTML = botones.map((b, n) =>
+    `<a class="bt ${b.clase || ''}" href="${b.url}"${ext(b.url)} style="--c:${b.color || '#01BEC7'};animation-delay:${.35 + n * .08}s">${b.icono}<span><b>${b.titulo}</b><small>${b.detalle}</small></span>${flecha}</a>`).join('');
+  document.getElementById('redes').innerHTML = ['Instagram', 'Facebook', 'WhatsApp', 'Correo'].map(k =>
+    `<a href="${C[k].url}"${ext(C[k].url)} aria-label="${C[k].nombre}">${C[k].icono}</a>`).join('');
+}
+</script>
+<script>
+/* Constelación de fondo (misma que el resto del sitio) */
+{
+  const c = document.querySelector('canvas.constelacion'), x = c.getContext('2d'); let P = [], w, h, dpr;
+  const cols = ['#01BEC7', '#773FC0', '#FDA504', '#ffffff'];
+  const init = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = c.width = c.offsetWidth * dpr; h = c.height = c.offsetHeight * dpr;
+    P = Array.from({ length: Math.round(c.offsetWidth * c.offsetHeight / 14000) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25 * dpr, vy: (Math.random() - .5) * .25 * dpr, r: (Math.random() * 2 + 1) * dpr, c: cols[Math.random() * 4 | 0] })); };
+  init(); addEventListener('resize', init);
+  const f = () => { x.clearRect(0, 0, w, h);
+    for (const p of P) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; }
+    x.lineWidth = dpr;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 140 * dpr) { x.strokeStyle = 'rgba(1,190,199,' + (1 - d / (140 * dpr)) * .6 + ')'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); } }
+    for (const p of P) { x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+    requestAnimationFrame(f); };
+  f();
+}
+</script>
+</body>
+</html>

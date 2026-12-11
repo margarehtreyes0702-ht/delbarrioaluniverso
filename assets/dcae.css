@@ -1,0 +1,213 @@
+/* De Células a las Estrellas · identidad del programa, emparentada con Del Barrio al Universo.
+   Paleta tomada del logotipo oficial (sin modificarlo). */
+.dcae{
+  --c-noche:#0A1A4A; --c-turquesa:#12A5A8; --c-azul:#1E5BD6; --c-violeta:#8A3FD1; --c-magenta:#D63A8A;
+  --c-naranja:#F06A1A; --c-ambar:#EE9A33; --c-texto:#3B4A6B; --c-suave:#F4F7FC;
+  --c-grad:linear-gradient(90deg,#12A5A8 0%,#1E5BD6 35%,#8A3FD1 65%,#D63A8A 82%,#F06A1A 100%);
+}
+.dcae main,.dcae-hero{color:var(--c-texto)}
+.dcae main h2,.dcae main h3,.dcae-hero h1{font-family:'Poppins',sans-serif;color:var(--c-noche)}
+.dcae main h2{font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.18}
+.dcae section{padding:100px 0;position:relative}
+.dcae .nube{background:var(--c-suave)}
+.c-ante{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-turquesa);display:block;margin-bottom:12px}
+.c-centro{text-align:center;max-width:780px;margin:0 auto 46px}
+.c-centro p{font-size:18px;line-height:30px;margin-top:14px}
+.saltar{position:absolute;left:12px;top:-60px;z-index:200;background:var(--c-noche);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
+.saltar:focus{top:12px}
+.c-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}
+.c-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Menú sobre portada clara (mismo patrón que Del Barrio al Futuro) */
+body.dcae nav:not(.solid) ul a{color:var(--c-noche)}
+body.dcae nav:not(.solid) .brand .b{opacity:0}
+body.dcae nav:not(.solid) .brand .c{opacity:1}
+body.dcae nav:not(.solid) .hamb{background:#E9EEF5}
+body.dcae nav:not(.solid) .hamb span{background:var(--c-noche)}
+body.dcae.menu-abierto .hamb span{background:#fff}
+
+/* Botones */
+.c-btn{display:inline-flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;padding:14px 24px;border-radius:99px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.c-btn:hover{transform:translateY(-3px)}
+.c-btn .arrow{transition:transform .25s}.c-btn:hover .arrow{transform:translateX(5px)}
+.c-btn-naranja{background:var(--c-naranja);color:#fff;box-shadow:0 12px 30px rgba(240,106,26,.32)}
+.c-btn-azul{background:var(--c-noche);color:#fff;box-shadow:0 12px 30px rgba(10,26,74,.22)}
+.c-btn-linea{border:2px solid var(--c-noche);color:var(--c-noche);background:#fff}
+.c-btn-linea:hover{background:var(--c-noche);color:#fff}
+.c-btn:focus-visible,.c-ir:focus-visible,.xp-enlace:focus-visible,.pf-sedes button:focus-visible,.c-sede-ev button:focus-visible{outline:3px solid var(--c-ambar);outline-offset:3px}
+
+/* 1 · Portada */
+.dcae-hero{position:relative;overflow:hidden;padding:170px 0 120px;background:
+  radial-gradient(circle at 88% 18%,rgba(138,63,209,.13),transparent 42%),
+  radial-gradient(circle at 8% 92%,rgba(18,165,168,.15),transparent 45%),
+  radial-gradient(circle at 60% 110%,rgba(240,106,26,.10),transparent 40%),
+  #F6F9FD}
+.dcae-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(10,26,74,.12) 1.4px,transparent 1.6px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.dcae-hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.dcae-hero .migas{color:var(--c-texto)}
+.dcae-hero .migas a{color:var(--c-turquesa)}
+.dcae-hero .migas a:hover{color:var(--c-noche)}
+.dcae-hero h1{font-weight:700;font-size:clamp(38px,5.2vw,62px);line-height:1.06}
+.c-lema{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin-top:12px;background:var(--c-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.dcae-hero .lead{font-size:19px;line-height:31px;margin-top:18px;max-width:580px}
+.dcae-hero .acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.dcae-hero .anim{opacity:0;transform:translateY(26px);animation:up .9s forwards}
+.dcae-hero .anim.d1{animation-delay:.12s}.dcae-hero .anim.d2{animation-delay:.24s}.dcae-hero .anim.d3{animation-delay:.36s}.dcae-hero .anim.d4{animation-delay:.48s}
+.c-escena{position:relative;opacity:0;animation:up 1s .2s forwards;padding:60px 10px}
+.c-orbita{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-orbita .linea{fill:none;stroke-width:2;stroke-dasharray:6 8;animation:c-fluye 18s linear infinite}
+.c-orbita .nodo{animation:c-late 3s ease-in-out infinite}
+.c-orbita .flota{animation:c-flota 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.c-orbita .f2{animation-duration:9s;animation-delay:-2s}.c-orbita .f3{animation-duration:8s;animation-delay:-4s}
+.c-orbita .destella{animation:c-brilla 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.c-orbita .destella.d2{animation-delay:1.3s}.c-orbita .destella.d3{animation-delay:2.6s}
+.c-tarjeta{position:relative;z-index:2;width:84%;margin:0 auto;background:#fff;border-radius:32px;padding:34px 30px;box-shadow:0 30px 70px rgba(10,26,74,.14)}
+.c-tarjeta img{display:block;width:100%;height:auto}
+.c-curva{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
+@keyframes c-fluye{to{stroke-dashoffset:-280}}
+@keyframes c-late{50%{opacity:.35}}
+@keyframes c-flota{50%{transform:translateY(-10px) rotate(6deg)}}
+@keyframes c-brilla{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.7) rotate(25deg);opacity:.6}}
+
+/* 2 · Sobre el programa */
+.c-sobre .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.c-sobre-txt p{font-size:18px;line-height:31px;margin-top:16px}
+.c-destaca{font-family:'Poppins',sans-serif;font-weight:600;color:var(--c-noche);font-size:20px!important;line-height:30px!important;border-left:4px solid var(--c-naranja);padding-left:18px;margin-top:26px!important}
+.c-collage{position:relative;min-height:440px}
+.c-collage figure{position:absolute;margin:0;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(10,26,74,.16)}
+.c-collage figure img{width:100%;height:100%;object-fit:cover;display:block}
+.c-collage .a{left:0;top:0;width:74%;height:72%}
+.c-collage .b{right:0;bottom:0;width:58%;height:52%;border:8px solid #fff}
+.c-celula{position:absolute;left:6%;bottom:4%;width:90px;height:90px;border-radius:50%;border:3px solid var(--c-turquesa);background:radial-gradient(circle at 60% 40%,rgba(18,165,168,.55) 0 16px,rgba(18,165,168,.12) 17px);animation:c-flota 8s ease-in-out infinite}
+
+/* 3 · Propósito */
+.c-proposito{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.c-obj{background:#fff;border:1px solid #E3E8F2;border-radius:26px;padding:30px 26px;transition:transform .35s,box-shadow .35s}
+.c-obj:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(10,26,74,.10)}
+.c-obj h3{font-size:20px;line-height:27px;margin:20px 0 10px}
+.c-obj p{font-size:16px;line-height:26px}
+.c-obj:hover .c-ico svg{animation:c-gira 1.2s ease}
+@keyframes c-gira{50%{transform:rotate(-12deg) scale(1.12)}}
+
+/* 4 · Líneas de acción */
+.c-lineas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.c-linea{background:#fff;border:1px solid #E3E8F2;border-radius:26px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.c-linea:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(10,26,74,.10)}
+.c-linea-img{position:relative;background:var(--c-suave)}
+.c-linea-img img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;display:block;border-radius:26px 26px 0 0}
+.c-linea-img .c-ico{position:absolute;left:22px;bottom:-26px;background:#fff;box-shadow:0 10px 26px rgba(10,26,74,.14)}
+.c-linea-img.sin-foto{aspect-ratio:16/10;border-radius:26px 26px 0 0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#F4F7FC 0 14px,#EEF2F9 14px 28px)}
+.c-linea-img.sin-foto .c-ico{position:static;width:76px;height:76px;border-radius:22px}
+.c-linea-img.sin-foto .c-ico svg{width:36px;height:36px}
+.c-linea-txt{padding:40px 26px 26px;display:flex;flex-direction:column;flex:1}
+.c-linea-dev .c-linea-txt{padding-top:24px}
+.c-linea h3{font-size:21px;line-height:28px;margin-bottom:10px}
+.c-linea p{font-size:16px;line-height:26px;flex:1}
+.c-ir{margin-top:16px;font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;color:var(--c-turquesa);text-decoration:none;width:fit-content}
+.c-ir span{display:inline-block;transition:transform .25s}.c-ir:hover span{transform:translateX(5px)}
+.c-dev{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9A5A00;background:#FFF1DA;border-radius:99px;padding:5px 12px;width:fit-content;margin-bottom:12px}
+
+/* 5 · Áreas del conocimiento: sistema orbital */
+.c-universo{background:radial-gradient(circle at 50% 60%,#1B2E7A 0%,#0A1A4A 55%,#061238 100%);color:#C9D5EC;overflow:hidden}
+.c-universo .constelacion{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.c-universo .wrap{position:relative;z-index:2}
+.c-universo h2{color:#fff!important}
+.c-universo .c-ante{color:#3FD6D6}
+.c-sistema{--r1:125px;--r2:215px;--r3:300px;position:relative;width:min(100%,760px);aspect-ratio:1;margin:10px auto 0}
+.c-sistema .anillo{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(255,255,255,.22);transform:translate(-50%,-50%)}
+.c-sistema .r1{width:calc(var(--r1)*2);height:calc(var(--r1)*2)}
+.c-sistema .r2{width:calc(var(--r2)*2);height:calc(var(--r2)*2);animation:c-rota 90s linear infinite}
+.c-sistema .r3{width:calc(var(--r3)*2);height:calc(var(--r3)*2);animation:c-rota 140s linear infinite reverse}
+.c-sistema .anillo::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#EE9A33;box-shadow:0 0 12px #EE9A33}
+.c-sistema .r1::after{background:#3FD6D6;box-shadow:0 0 12px #3FD6D6}
+@keyframes c-rota{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.c-nucleo{position:absolute;left:50%;top:50%;width:96px;height:96px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(63,214,214,.28),transparent 70%);display:grid;place-items:center}
+.c-nucleo svg{width:74px;height:74px;animation:c-late 4s ease-in-out infinite}
+.c-areas{list-style:none;position:absolute;inset:0;margin:0;padding:0}
+.c-areas li{position:absolute;left:50%;top:50%;width:150px;margin:-34px 0 0 -75px;text-align:center;
+  transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)))}
+.c-areas .c-ico{margin:0 auto;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);color:var(--c);transition:transform .35s,background .35s,box-shadow .35s}
+.c-areas .c-ico svg{width:28px;height:28px;transition:transform .6s}
+.c-areas b{display:block;margin-top:8px;font-family:'Poppins',sans-serif;font-weight:500;font-size:13.5px;line-height:18px;color:#E6ECFA}
+.c-areas li:hover .c-ico{transform:scale(1.14);background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--c) 60%,transparent)}
+.c-areas li:hover .c-ico svg{transform:rotate(360deg)}
+.c-areas li:hover b{color:var(--c)}
+
+/* 6 · Públicos */
+.c-publicos{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:end;max-width:1040px;margin:0 auto;position:relative;padding-bottom:6px}
+.c-publicos::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:3px;border-radius:3px;background:var(--c-grad);opacity:.6}
+.c-publicos li{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px}
+.c-publicos .fig{display:grid;place-items:end center;height:var(--h);transition:transform .35s}
+.c-publicos .fig svg{height:100%;width:auto;fill:color-mix(in srgb,var(--c) 22%,#fff);stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c-publicos li:hover .fig{transform:translateY(-8px)}
+.c-publicos .fig.ilus{width:100%}.c-publicos .fig.ilus svg{max-width:100%;fill:#000;stroke:none;filter:drop-shadow(0 6px 10px rgba(10,26,74,.08))}
+.c-publicos b{display:block;margin-top:14px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14.5px;line-height:19px;color:var(--c-noche);min-height:38px}
+.c-familia{grid-column:span 1}
+
+/* 7 · Sedes */
+.c-sedes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.sede-card{background:#fff;border:1px solid #E3E8F2;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.sede-card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(10,26,74,.10)}
+.sede-foto{aspect-ratio:16/9;background:var(--c-suave);overflow:hidden}
+.sede-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.sede-txt{padding:28px;display:flex;flex-direction:column;flex:1}
+.sede-ante{display:inline-flex;align-items:center;gap:6px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-turquesa)}
+.sede-ante svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.sede-card h3{font-size:26px;margin:6px 0 10px}
+.sede-card p{font-size:16.5px;line-height:27px;flex:1}
+.sede-ir{margin-top:18px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--c-naranja);text-decoration:none;width:fit-content}
+
+/* 9 · Impacto */
+.c-impacto{background:linear-gradient(180deg,#fff,var(--c-suave))}
+
+/* 10 · Próximas actividades */
+.c-sede-ev{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+.c-sede-ev button{font:600 15px 'Poppins',sans-serif;padding:10px 20px;border-radius:99px;border:1.5px solid #D5DCEA;background:#fff;color:var(--c-noche);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.c-sede-ev button[aria-pressed="true"]{background:var(--c-noche);border-color:var(--c-noche);color:#fff}
+.dcae .eventos{max-width:900px;margin:0 auto}
+
+/* 11 · Participa */
+.c-participa{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.c-part{background:#fff;border:1px solid #E3E8F2;border-top:5px solid var(--c);border-radius:26px;padding:32px 28px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .35s,box-shadow .35s}
+.c-part:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(10,26,74,.10)}
+.c-part h3{font-size:21px;line-height:28px;margin:20px 0 10px}
+.c-part p{font-size:16px;line-height:26px;flex:1;margin-bottom:22px}
+
+/* Adaptable */
+@media(max-width:1060px){
+  .c-proposito{grid-template-columns:repeat(2,1fr)}
+  .c-lineas{grid-template-columns:repeat(2,1fr)}
+  .c-publicos{grid-template-columns:repeat(4,1fr);row-gap:26px}
+  .c-publicos::after{display:none}
+  .c-sistema{--r1:110px;--r2:190px;--r3:270px}
+  .c-areas li{width:130px;margin-left:-65px}
+}
+@media(max-width:900px){
+  .dcae-hero{padding:130px 0 100px}
+  .dcae-hero .wrap,.c-sobre .wrap{grid-template-columns:1fr;gap:36px}
+  .c-escena{max-width:520px;margin:0 auto;width:100%;padding:40px 10px}
+  .c-participa{grid-template-columns:1fr}
+  .c-collage{min-height:380px}
+}
+@media(max-width:760px){
+  /* El sistema orbital se convierte en una cuadrícula legible */
+  .c-sistema{aspect-ratio:auto;width:100%}
+  .c-sistema .anillo,.c-nucleo{display:none}
+  .c-areas{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px}
+  .c-areas li{position:static;width:auto;margin:0;transform:none}
+}
+@media(max-width:640px){
+  .dcae section{padding:72px 0}
+  .c-proposito,.c-lineas{grid-template-columns:1fr}
+  .c-publicos{grid-template-columns:repeat(2,1fr)}
+  .c-familia{grid-column:span 2}
+  .c-collage{min-height:300px}
+  .c-areas{grid-template-columns:repeat(2,1fr)}
+  .c-sedes{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .dcae-hero .anim,.c-escena{animation:none;opacity:1;transform:none}
+  .c-orbita *,.c-sistema .anillo,.c-nucleo svg,.c-celula{animation:none!important}
+  .c-areas li:hover .c-ico svg,.c-obj:hover .c-ico svg{transform:none;animation:none}
+  .c-obj,.c-linea,.sede-card,.c-part,.c-publicos .fig,.c-linea-img img{transition:none}
+}

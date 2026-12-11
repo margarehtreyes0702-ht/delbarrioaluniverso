@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lleva la ciencia más lejos · Del Barrio al Universo</title>
+<meta name="description" content="Lleva una caravana científica a tu comunidad, únete al equipo o dona a Del Barrio al Universo.">
+<link rel="icon" href="img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.sol{position:relative;min-height:100vh;background:var(--cosmos);color:#fff;overflow:clip;display:flex;align-items:center;padding:130px 0 80px}
+.sol .wrap{position:relative;z-index:2;width:100%;max-width:820px}
+.barra{position:fixed;top:0;left:0;height:4px;width:0;background:var(--universo);z-index:80;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.paso{display:none}
+.paso.activo{display:block;animation:entra .55s cubic-bezier(.2,.8,.2,1)}
+.paso.sale{display:block;animation:saleA .3s forwards}
+@keyframes entra{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes saleA{to{opacity:0;transform:translateY(-30px)}}
+.num-p{font-family:'Poppins';font-weight:500;font-size:15px;color:var(--cian);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.paso h1,.paso h2{font-size:clamp(26px,4vw,38px);line-height:1.25;color:#fff;font-weight:700}
+.paso .ayuda{color:#9aa6cc;margin-top:8px;font-size:16px}
+.campo{width:100%;margin-top:28px;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.3);color:#fff;font:400 26px/1.4 'DM Sans',sans-serif;padding:8px 0;outline:none;transition:border-color .3s}
+.campo:focus{border-color:var(--cian)}
+.campo::placeholder{color:rgba(255,255,255,.35)}
+select.campo{appearance:none;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2301BEC7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 4px center/24px;padding-right:36px}
+select.campo:invalid{color:rgba(255,255,255,.35)}
+.paso[data-tipo="ubicacion" data-frase="Así planeamos la ruta de la caravana."] .campo+.campo{margin-top:18px}
+select.campo option{color:#061A4F;background:#fff}
+textarea.campo{resize:vertical;min-height:120px;font-size:20px}
+.opciones{display:grid;gap:12px;margin-top:28px;max-width:620px}
+.op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:14px 16px;font:500 18px/1.3 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.op:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+.op kbd{flex:none;width:30px;height:30px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font:500 14px 'Poppins'}
+.op.sel{background:rgba(1,190,199,.18);border-color:var(--cian)}
+.op.sel kbd{background:var(--cian);border-color:var(--cian);color:var(--cosmos)}
+.acciones{display:flex;align-items:center;gap:16px;margin-top:34px;flex-wrap:wrap}
+.acciones .tip{color:#9aa6cc;font-size:14px}
+.acciones .tip b{color:#fff;font-weight:500}
+.btn-sig{border:0;cursor:pointer}
+.error{color:#ff8fa8;font-size:15px;margin-top:12px;min-height:22px}
+.nav-pasos{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px}
+.nav-pasos button{width:46px;height:46px;border-radius:12px;border:0;background:var(--ambar);color:var(--cosmos);font-size:20px;cursor:pointer}
+.nav-pasos button:disabled{opacity:.35;cursor:default}
+.resumen{margin-top:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:8px 22px}
+.resumen div{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.resumen div:last-child{border:0}
+.resumen dt{flex:none;width:150px;color:#9aa6cc;font-size:14px}
+.resumen dd{color:#fff;overflow-wrap:anywhere}
+.final{text-align:center}
+.final .icono-ok{width:96px;height:96px;margin:0 auto 24px}
+.aviso{margin-top:22px;background:rgba(253,165,4,.12);border:1px solid rgba(253,165,4,.45);color:#ffe2a8;border-radius:14px;padding:14px 18px;font-size:15px;text-align:left}
+.tina-guia{position:fixed;right:24px;bottom:84px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+#tinaGuia{width:120px}
+.globo-guia{background:#fff;color:var(--cosmos);border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:14px;line-height:20px;max-width:200px;margin:0 50px -6px 0;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .3s}
+.globo-guia.cambia{opacity:0;transform:translateY(6px)}
+/* En pantallas medianas y celulares, Tina acompaña arriba de cada paso, sin tapar campos */
+@media(max-width:1240px){
+  .tina-guia{position:relative;right:auto;bottom:auto;z-index:2;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 22px}
+  .sol .paso{padding-top:0}
+  #tinaGuia{width:72px;flex:none}
+  .globo-guia{margin:0;max-width:440px;border-radius:18px 18px 18px 4px}
+}
+@media(max-width:600px){#tinaGuia{width:58px}.globo-guia{font-size:13.5px;line-height:19px;padding:9px 12px}}
+.sol .anillo-dec{position:absolute;right:-200px;bottom:-80px;width:700px;transform:rotate(-14deg);opacity:.5;pointer-events:none}
+/* Formulario por secciones (ruta caravana) */
+.sec h2{margin-bottom:2px}
+.grupo{margin-top:26px}
+.grupo[hidden],.acciones[hidden]{display:none}
+.volver{display:none;background:none;border:0;color:var(--cian);font:inherit;font-size:15px;font-weight:600;padding:4px 0;margin:0 0 14px;cursor:pointer}
+@media(max-width:700px){.volver{display:inline-block}}
+.grupo.aparece{animation:entra .4s cubic-bezier(.2,.8,.2,1)}
+.et{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:500 17px/1.35 'Poppins',sans-serif;color:#fff}
+.et .n{flex:none;min-width:28px;height:24px;padding:0 6px;border-radius:7px;background:rgba(1,190,199,.16);color:var(--cian);font-size:12.5px;display:grid;place-items:center}
+.req,.opc{font:500 11px/1 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.req{background:rgba(253,165,4,.16);color:#ffc75a}
+.opc{background:rgba(255,255,255,.08);color:#9aa6cc}
+.ayuda-c{color:#9aa6cc;font-size:14px;margin-top:4px}
+.in{display:block;width:100%;margin-top:10px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;color:#fff;font:400 17px/1.4 'DM Sans',sans-serif;outline:none;transition:border-color .2s,background .2s}
+.in:focus{border-color:var(--cian);background:rgba(255,255,255,.09)}
+.in::placeholder{color:rgba(255,255,255,.38)}
+textarea.in{resize:vertical;min-height:110px}
+select.in{appearance:none;cursor:pointer;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2301BEC7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/20px;padding-right:40px}
+select.in:invalid{color:rgba(255,255,255,.4)}
+select.in option{color:#061A4F;background:#fff}
+input[type=date].in{color-scheme:dark}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;border-radius:99px;padding:9px 15px;font:400 15px/1.3 'DM Sans',sans-serif;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+.chip:hover{background:rgba(255,255,255,.11)}
+.chip[aria-pressed="true"]{background:rgba(1,190,199,.2);border-color:var(--cian)}
+.chip[aria-pressed="true"]::before{content:"✓ ";color:var(--cian);font-weight:700}
+.falta-msg{display:none;color:#ff8fa8;font-size:13.5px;margin-top:6px}
+.grupo.falta .falta-msg{display:block}
+.grupo.falta .in,.grupo.falta .chips{border-color:#ff8fa8;box-shadow:0 0 0 3px rgba(255,143,168,.15);border-radius:12px}
+.grupo.falta .chips{padding:8px;border:1.5px solid #ff8fa8}
+.resumen h3{font:500 15px 'Poppins',sans-serif;color:var(--cian);display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px;border-top:1px solid rgba(255,255,255,.12)}
+.resumen h3:first-child{border-top:0}
+.resumen h3 button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:5px 12px;font:13px 'DM Sans';cursor:pointer}
+.resumen h3 button:hover{border-color:var(--cian)}
+.resumen dl{margin:0}
+.nota-viab{margin-top:20px;color:#c9d2ee;font-size:14.5px;line-height:22px;border-left:3px solid var(--ambar);padding:4px 0 4px 14px}
+.privacidad{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15.5px;line-height:23px;color:#fff;cursor:pointer}
+.privacidad input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#01BEC7;cursor:pointer}
+.privacidad a{color:var(--cian)}
+.privacidad .req{margin-left:6px;vertical-align:1px}
+.privacidad.falta{color:#ff8fa8}
+@media(max-width:700px){.nav-pasos{display:none}.dos{grid-template-columns:1fr}.et{font-size:16px}.chip{font-size:14.5px;padding:8px 13px}}
+@media(max-width:600px){.campo{font-size:21px}.op{font-size:16px}.resumen dt{width:100px}.nav-pasos{right:16px;bottom:16px}}
+/* Indicador de progreso por etapas */
+.progreso{display:flex;gap:5px;max-width:460px;margin-bottom:12px}
+.progreso i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.14);transition:background .4s}
+.progreso i.ya{background:var(--cian)}
+.progreso i.hoy{background:var(--ambar)}
+/* Tarjetas seleccionables */
+.chips.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip.opt-card{position:relative;display:grid;grid-template-columns:36px 1fr;gap:4px 12px;align-content:start;border-radius:16px;padding:16px 38px 16px 16px;white-space:normal}
+.chip.opt-card svg{grid-row:span 2;width:32px;height:32px;fill:none;stroke:var(--cian);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.t-tit{font:500 16px/1.3 'Poppins',sans-serif;color:#fff;align-self:center}
+.t-num{color:var(--ambar);margin-right:8px}
+.chip.opt-card small{color:#b8c2e0;font-size:13.5px;line-height:1.45}
+.chip.opt-card.ancha{grid-column:1/-1}
+.chip.opt-card[aria-pressed="true"]::before{content:"✓";position:absolute;top:12px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--cian);color:var(--cosmos);display:grid;place-items:center;font-size:13px}
+.chip.opt-card[aria-pressed="true"] svg{stroke:var(--ambar)}
+.tarjetas.compactas{grid-template-columns:repeat(3,1fr)}
+.compactas .chip.opt-card{grid-template-columns:28px 1fr;padding:12px 34px 12px 12px}
+.compactas .chip.opt-card svg{grid-row:auto;width:26px;height:26px}
+.compactas .t-tit{font-size:14px}
+/* Categorías desplegables */
+.chips.cats{display:block}
+.cat{margin-top:10px;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.03)}
+.cat summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font:500 15.5px 'Poppins',sans-serif;color:#fff}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--cian);border-bottom:2px solid var(--cian);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.cat[open] summary::after{transform:rotate(-135deg)}
+.cuenta{background:var(--cian);color:var(--cosmos);border-radius:99px;padding:2px 9px;font-size:12.5px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 14px}
+.cat-extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* Bloques condicionales y niveles */
+.bloque[hidden]{display:none}
+.subtit{display:flex;align-items:center;gap:10px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font:500 19px 'Poppins',sans-serif;color:#fff}
+.subtit span{color:var(--ambar)}
+.leyenda{margin:14px 0 6px;display:grid;gap:4px;font-size:14px;color:#b8c2e0}
+.leyenda div{display:flex;gap:6px}
+.leyenda dt{color:var(--cian);font-weight:500}
+.nivel-fila .et{font-size:15.5px}
+.nivel-fila .chips{margin-top:8px}
+.nivel-fila .t-cat{color:#9aa6cc;font:400 12.5px 'DM Sans';width:100%}
+@media(max-width:700px){.chips.tarjetas,.tarjetas.compactas{grid-template-columns:1fr}.leyenda div{display:block}}
+@media(min-width:701px) and (max-width:900px){.tarjetas.compactas{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-pagina="solicitud">
+<div id="menu"></div>
+<script src="assets/canales.js"></script>
+<script src="assets/mascota.js"></script>
+<script src="assets/sitio.js"></script>
+<div class="barra" id="barra"></div>
+
+<main class="sol">
+  <canvas class="constelacion" aria-hidden="true"></canvas>
+  <svg class="anillo-dec" viewBox="0 0 620 300" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#FDA504"/><stop offset="1" stop-color="#FD6011"/></linearGradient></defs><ellipse cx="310" cy="150" rx="290" ry="80" fill="none" stroke="url(#ga)" stroke-width="12"/><circle r="9" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M20 150 A290 80 0 1 1 600 150 A290 80 0 1 1 20 150"/></circle></svg>
+
+  <form class="wrap" id="form" novalidate>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+    <!-- 1 · Interés -->
+    <section class="paso activo" data-tipo="opcion" data-frase="¡Hola! Soy Tina, tu guía cósmica. Elige qué te gustaría hacer y te acompaño." data-campo="interes" data-req="1">
+      <span class="num-p">Lleva la ciencia más lejos</span>
+      <h1>¿Qué te gustaría hacer con nosotras?</h1>
+      <p class="ayuda" style="font-size:18px;line-height:28px;max-width:620px">Las preguntas se adaptan a lo que elijas y te respondemos por correo o WhatsApp.</p>
+      <div class="opciones">
+        <button type="button" class="op" data-v="Llevar una caravana a mi comunidad"><kbd>A</kbd>Llevar una caravana o actividad científica a mi comunidad o escuela</button>
+        <button type="button" class="op" data-v="Unirme al equipo"><kbd>B</kbd>Unirme al equipo: voluntariado, talleres, charlas, diseño y más</button>
+        <button type="button" class="op" data-v="Donar, patrocinar o hacer una alianza"><kbd>C</kbd>Donar, patrocinar o hacer una alianza</button>
+      </div>
+      <div class="acciones" id="contInteres" hidden><button type="button" class="btn btn-ambar btn-sig">Continuar <span class="arrow">→</span></button></div>
+      <p class="error"></p>
+    </section>
+
+
+    <!-- Caravana · Sección 1 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="A" data-seccion="1" data-titulo="Datos de contacto" data-frase="¡Hola! Empecemos por saber quién eres.">
+      <span class="num-p">Sección 1 de 4 · Datos de contacto</span>
+      <h2>¿Quién nos escribe?</h2>
+      <p class="ayuda">Así sabremos con quién hablar para dar seguimiento.</p>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">1</span>Nombre completo<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="nombre" name="a_nombre" placeholder="Tu nombre y apellidos" autocomplete="name">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">2</span>Correo electrónico<span class="req">Obligatorio</span></div>
+        <input class="in" type="email" data-k="correo" name="a_correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">3</span>Número de teléfono o WhatsApp<span class="req">Obligatorio</span></div><p class="ayuda-c">Si es de otro país, inclúyelo con lada internacional (+).</p>
+        <input class="in" type="tel" data-k="whatsapp" name="a_whatsapp" placeholder="10 dígitos, ej. 55 1234 5678" autocomplete="tel">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4</span>¿Desde dónde nos contactas?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="desde" role="group"><button type="button" class="chip" data-v="A título personal" aria-pressed="false">A título personal</button><button type="button" class="chip" data-v="Escuela o institución educativa" aria-pressed="false">Escuela o institución educativa</button><button type="button" class="chip" data-v="Centro comunitario" aria-pressed="false">Centro comunitario</button><button type="button" class="chip" data-v="Colectivo" aria-pressed="false">Colectivo</button><button type="button" class="chip" data-v="Organización de la sociedad civil" aria-pressed="false">Organización de la sociedad civil</button><button type="button" class="chip" data-v="Institución gubernamental" aria-pressed="false">Institución gubernamental</button><button type="button" class="chip" data-v="Empresa" aria-pressed="false">Empresa</button><button type="button" class="chip" data-v="Museo o espacio cultural" aria-pressed="false">Museo o espacio cultural</button><button type="button" class="chip" data-v="Otro" aria-pressed="false">Otro</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="desde:Otro" hidden>
+        <div class="et"><span class="n">4.1</span>¿Cuál?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="desdeOtro" name="a_desdeOtro" placeholder="Cuéntanos desde dónde">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-sino="desde:A título personal" hidden>
+        <div class="et"><span class="n">5</span>Nombre de la institución, organización o comunidad<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="institucion" name="a_institucion" placeholder="Ej. Primaria Benito Juárez, Colectivo Vecinal…" autocomplete="organization">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-sino="desde:A título personal" hidden>
+        <div class="et"><span class="n">6</span>Cargo o función que desempeñas<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="cargo" name="a_cargo" placeholder="Ej. directora, docente, coordinador…" autocomplete="organization-title">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente sección <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para valorar tu solicitud</span></div>
+    </section>
+    <!-- Caravana · Sección 2 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="A" data-seccion="2" data-titulo="Sobre tu comunidad" data-frase="Así planeamos la ruta de la caravana 🚐">
+      <span class="num-p">Sección 2 de 4 · Sobre tu comunidad</span>
+      <h2>Cuéntanos de tu comunidad</h2>
+      <p class="ayuda">Nos ayuda a planear la ruta y las actividades.</p>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">7</span>País<span class="req">Obligatorio</span></div>
+        <select class="in" data-k="pais" name="a_pais"><option selected>México</option><option>Argentina</option><option>Bolivia</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Cuba</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Estados Unidos</option><option>Guatemala</option><option>Honduras</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro país</option></select>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="pais:México">
+        <div class="et"><span class="n">8</span>Estado<span class="req">Obligatorio</span></div>
+        <select class="in" data-k="estado" name="a_estado" required><option value="" selected disabled>Elige tu estado</option><option>Ciudad de México</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-sino="pais:México" hidden>
+        <div class="et"><span class="n">8</span>Estado, provincia o región<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="estadoExt" name="a_estadoExt" placeholder="Escribe tu estado o región">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">9</span>Municipio o alcaldía<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="municipio" name="a_municipio" placeholder="Ej. Iztapalapa" autocomplete="address-level2">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">10</span>Colonia o localidad<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="colonia" name="a_colonia" placeholder="Ej. Santa Cruz Meyehualco">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">11</span>¿A qué público estaría dirigida la actividad?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="publico" data-multi role="group"><button type="button" class="chip" data-v="Primera infancia" aria-pressed="false">Primera infancia</button><button type="button" class="chip" data-v="Niñas y niños" aria-pressed="false">Niñas y niños</button><button type="button" class="chip" data-v="Adolescentes" aria-pressed="false">Adolescentes</button><button type="button" class="chip" data-v="Juventudes" aria-pressed="false">Juventudes</button><button type="button" class="chip" data-v="Personas adultas" aria-pressed="false">Personas adultas</button><button type="button" class="chip" data-v="Personas adultas mayores" aria-pressed="false">Personas adultas mayores</button><button type="button" class="chip" data-v="Familias y público intergeneracional" aria-pressed="false">Familias y público intergeneracional</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">12</span>¿Cuántas personas estimas que participarían?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="personas" role="group"><button type="button" class="chip" data-v="Menos de 30" aria-pressed="false">Menos de 30</button><button type="button" class="chip" data-v="30 a 50" aria-pressed="false">30 a 50</button><button type="button" class="chip" data-v="51 a 100" aria-pressed="false">51 a 100</button><button type="button" class="chip" data-v="101 a 250" aria-pressed="false">101 a 250</button><button type="button" class="chip" data-v="251 a 500" aria-pressed="false">251 a 500</button><button type="button" class="chip" data-v="Más de 500" aria-pressed="false">Más de 500</button><button type="button" class="chip" data-v="Por definir" aria-pressed="false">Por definir</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente sección <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para valorar tu solicitud</span></div>
+    </section>
+    <!-- Caravana · Sección 3 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="A" data-seccion="3" data-titulo="Actividades de interés" data-frase="¡Esta es mi parte favorita! 🔭">
+      <span class="num-p">Sección 3 de 4 · Actividades de interés</span>
+      <h2>¿Qué te gustaría llevar?</h2>
+      <p class="ayuda">Elige todo lo que te interese. Si no sabes, te orientamos.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">13</span>¿Qué actividades te gustaría llevar a tu comunidad?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="actividades" data-multi role="group"><button type="button" class="chip" data-v="Caravana científica con diversas actividades" aria-pressed="false">Caravana científica con diversas actividades</button><button type="button" class="chip" data-v="Talleres científicos interactivos" aria-pressed="false">Talleres científicos interactivos</button><button type="button" class="chip" data-v="Demostraciones y experimentos" aria-pressed="false">Demostraciones y experimentos</button><button type="button" class="chip" data-v="Juegos científicos" aria-pressed="false">Juegos científicos</button><button type="button" class="chip" data-v="Charlas y pláticas de divulgación" aria-pressed="false">Charlas y pláticas de divulgación</button><button type="button" class="chip" data-v="Observación astronómica con telescopios" aria-pressed="false">Observación astronómica con telescopios</button><button type="button" class="chip" data-v="Actividades de ciencia y tecnología" aria-pressed="false">Actividades de ciencia y tecnología</button><button type="button" class="chip" data-v="Feria o festival científico" aria-pressed="false">Feria o festival científico</button><button type="button" class="chip" data-v="Otra" aria-pressed="false">Otra</button><button type="button" class="chip" data-v="Me gustaría recibir orientación" data-solo aria-pressed="false">Me gustaría recibir orientación</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="actividades:Otra" hidden>
+        <div class="et"><span class="n">13.1</span>¿Qué otra actividad?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="actividadOtra" name="a_actividadOtra" placeholder="Describe la actividad">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">14</span>¿Qué temáticas te interesan?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="temas" data-multi role="group"><button type="button" class="chip" data-v="Astronomía y ciencias espaciales" aria-pressed="false">Astronomía y ciencias espaciales</button><button type="button" class="chip" data-v="Física, química y matemáticas" aria-pressed="false">Física, química y matemáticas</button><button type="button" class="chip" data-v="Biología y ciencias de la vida" aria-pressed="false">Biología y ciencias de la vida</button><button type="button" class="chip" data-v="Neurociencias y salud" aria-pressed="false">Neurociencias y salud</button><button type="button" class="chip" data-v="Psicología, salud mental y bienestar" aria-pressed="false">Psicología, salud mental y bienestar</button><button type="button" class="chip" data-v="Medioambiente y sostenibilidad" aria-pressed="false">Medioambiente y sostenibilidad</button><button type="button" class="chip" data-v="Programación y tecnología" aria-pressed="false">Programación y tecnología</button><button type="button" class="chip" data-v="Inteligencia artificial y ciencia de datos" aria-pressed="false">Inteligencia artificial y ciencia de datos</button><button type="button" class="chip" data-v="Ciberseguridad y ciudadanía digital" aria-pressed="false">Ciberseguridad y ciudadanía digital</button><button type="button" class="chip" data-v="Robótica e ingeniería" aria-pressed="false">Robótica e ingeniería</button><button type="button" class="chip" data-v="Mujeres y juventudes en STEM" aria-pressed="false">Mujeres y juventudes en STEM</button><button type="button" class="chip" data-v="Otras" aria-pressed="false">Otras</button><button type="button" class="chip" data-v="Sin preferencia temática" data-solo aria-pressed="false">Sin preferencia temática</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="temas:Otras" hidden>
+        <div class="et"><span class="n">14.1</span>¿Qué otras temáticas?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="temaOtro" name="a_temaOtro" placeholder="Escribe las temáticas">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente sección <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para valorar tu solicitud</span></div>
+    </section>
+    <!-- Caravana · Sección 4 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="A" data-seccion="4" data-titulo="Organización y recursos" data-frase="Ya casi: solo detalles de organización 🛰️">
+      <span class="num-p">Sección 4 de 4 · Organización y recursos</span>
+      <h2>Organicemos la actividad</h2>
+      <p class="ayuda">Con esto valoramos qué tan viable es y cómo podemos apoyarte.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">15</span>¿Tienes una fecha o periodo tentativo para realizar la actividad?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="fechaTipo" role="group"><button type="button" class="chip" data-v="Fecha específica" aria-pressed="false">Fecha específica</button><button type="button" class="chip" data-v="Periodo aproximado" aria-pressed="false">Periodo aproximado</button><button type="button" class="chip" data-v="Por definir" aria-pressed="false">Por definir</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="fechaTipo:Fecha específica" hidden>
+        <div class="et"><span class="n">15.1</span>Fecha<span class="req">Obligatorio</span></div>
+        <input class="in" type="date" data-k="fechaDia" name="a_fechaDia" placeholder="">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="fechaTipo:Periodo aproximado" hidden>
+        <div class="et"><span class="n">15.1</span>Periodo aproximado<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="fechaPeriodo" name="a_fechaPeriodo" placeholder="Ej. marzo de 2027, primavera, fin de semana de abril">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">16</span>¿Con qué espacios y recursos cuentan?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="recursos" data-multi role="group"><button type="button" class="chip" data-v="Espacio techado" aria-pressed="false">Espacio techado</button><button type="button" class="chip" data-v="Espacio al aire libre" aria-pressed="false">Espacio al aire libre</button><button type="button" class="chip" data-v="Mesas y sillas" aria-pressed="false">Mesas y sillas</button><button type="button" class="chip" data-v="Electricidad" aria-pressed="false">Electricidad</button><button type="button" class="chip" data-v="Agua" aria-pressed="false">Agua</button><button type="button" class="chip" data-v="Internet" aria-pressed="false">Internet</button><button type="button" class="chip" data-v="Equipo audiovisual" aria-pressed="false">Equipo audiovisual</button><button type="button" class="chip" data-v="Personal de apoyo" aria-pressed="false">Personal de apoyo</button><button type="button" class="chip" data-v="Transporte" aria-pressed="false">Transporte</button><button type="button" class="chip" data-v="Por definir" data-solo aria-pressed="false">Por definir</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">17</span>¿Cuentan con presupuesto o recursos para realizar la actividad?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="presupuesto" role="group"><button type="button" class="chip" data-v="Sí, contamos con presupuesto" aria-pressed="false">Sí, contamos con presupuesto</button><button type="button" class="chip" data-v="Podemos cubrir algunos gastos" aria-pressed="false">Podemos cubrir algunos gastos</button><button type="button" class="chip" data-v="Podemos aportar recursos en especie" aria-pressed="false">Podemos aportar recursos en especie</button><button type="button" class="chip" data-v="Estamos gestionando financiamiento" aria-pressed="false">Estamos gestionando financiamiento</button><button type="button" class="chip" data-v="No contamos con recursos económicos" aria-pressed="false">No contamos con recursos económicos</button><button type="button" class="chip" data-v="Por definir" aria-pressed="false">Por definir</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">18</span>¿Hay alguna necesidad de accesibilidad o inclusión que debamos considerar?<span class="opc">Opcional</span></div>
+        <textarea class="in" data-k="accesibilidad" name="a_accesibilidad" rows="4" placeholder="Ej. personas usuarias de silla de ruedas, intérprete de lengua de señas, lenguas indígenas…"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">19</span>Cuéntanos más sobre tu comunidad, la actividad que tienes en mente y por qué te gustaría acercar la ciencia a este espacio<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="mensaje" name="a_mensaje" rows="4" placeholder="Escribe aquí"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Revisar solicitud <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para valorar tu solicitud</span></div>
+    </section>
+
+
+    <!-- Donante · Sección 1 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="D" data-seccion="d1" data-titulo="Datos de contacto" data-frase="¡Gracias por querer sumarte! Empecemos por conocerte 💫">
+      <span class="num-p">Sección 1 de 3 · Datos de contacto</span>
+      <h2>¿Quién quiere impulsar la ciencia?</h2>
+      <p class="ayuda">Así sabremos con quién conversar sobre tu propuesta.</p>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">1</span>Nombre completo<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="nombre" name="d_nombre" placeholder="Tu nombre y apellidos" autocomplete="name">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">2</span>Correo electrónico<span class="req">Obligatorio</span></div>
+        <input class="in" type="email" data-k="correo" name="d_correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">3</span>Número de teléfono o WhatsApp<span class="opc">Opcional</span></div><p class="ayuda-c">Si es de otro país, inclúyelo con lada internacional (+).</p>
+        <input class="in" type="tel" data-k="whatsapp" name="d_whatsapp" placeholder="10 dígitos, ej. 55 1234 5678" autocomplete="tel">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4</span>¿Desde dónde te gustaría apoyar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="desde" role="group"><button type="button" class="chip" data-v="A título personal" aria-pressed="false">A título personal</button><button type="button" class="chip" data-v="Empresa o emprendimiento" aria-pressed="false">Empresa o emprendimiento</button><button type="button" class="chip" data-v="Fundación" aria-pressed="false">Fundación</button><button type="button" class="chip" data-v="Organización de la sociedad civil" aria-pressed="false">Organización de la sociedad civil</button><button type="button" class="chip" data-v="Universidad o institución educativa" aria-pressed="false">Universidad o institución educativa</button><button type="button" class="chip" data-v="Centro de investigación" aria-pressed="false">Centro de investigación</button><button type="button" class="chip" data-v="Institución gubernamental" aria-pressed="false">Institución gubernamental</button><button type="button" class="chip" data-v="Organismo internacional" aria-pressed="false">Organismo internacional</button><button type="button" class="chip" data-v="Otro" aria-pressed="false">Otro</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="desde:Otro" hidden>
+        <div class="et"><span class="n">4.1</span>¿Cuál?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="desdeOtro" name="d_desdeOtro" placeholder="Cuéntanos desde dónde">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="dos">
+      <div class="grupo" data-req="1" data-sino="desde:A título personal" hidden>
+        <div class="et"><span class="n">5</span>Nombre de la organización o institución<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="institucion" name="d_institucion" placeholder="Ej. Fundación…, Empresa…" autocomplete="organization">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-sino="desde:A título personal" hidden>
+        <div class="et"><span class="n">6</span>Cargo o función<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="cargo" name="d_cargo" placeholder="Ej. directora, responsable de RSE…" autocomplete="organization-title">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">7</span>País<span class="req">Obligatorio</span></div>
+        <select class="in" data-k="pais" name="d_pais"><option selected>México</option><option>Argentina</option><option>Bolivia</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Cuba</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Estados Unidos</option><option>Guatemala</option><option>Honduras</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro país</option></select>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="pais:México">
+        <div class="et"><span class="n">7.1</span>Estado<span class="req">Obligatorio</span></div>
+        <select class="in" data-k="estado" name="d_estado" required><option value="" selected disabled>Elige tu estado</option><option>Ciudad de México</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-sino="pais:México" hidden>
+        <div class="et"><span class="n">7.1</span>Estado, provincia o región<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="estadoExt" name="d_estadoExt" placeholder="Escribe tu estado o región">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">7.2</span>Ciudad<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="ciudad" name="d_ciudad" placeholder="Ej. Mérida" autocomplete="address-level2">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente sección <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para dar seguimiento a tu propuesta</span></div>
+    </section>
+    <!-- Donante · Sección 2 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="D" data-seccion="d2" data-titulo="Formas de apoyo" data-frase="Hay muchas formas de llevar la ciencia más lejos 🚀">
+      <span class="num-p">Sección 2 de 3 · Formas de apoyo</span>
+      <h2>¿Cómo te gustaría contribuir?</h2>
+      <p class="ayuda">Elige todas las que apliquen. Las preguntas se ajustan a lo que elijas.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">8</span>¿Cómo te gustaría contribuir?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="formas" data-multi role="group"><button type="button" class="chip" data-v="Aportación económica" aria-pressed="false">Aportación económica</button><button type="button" class="chip" data-v="Donación de materiales científicos y educativos" aria-pressed="false">Donación de materiales científicos y educativos</button><button type="button" class="chip" data-v="Donación o préstamo de equipamiento científico y tecnológico" aria-pressed="false">Donación o préstamo de equipamiento científico y tecnológico</button><button type="button" class="chip" data-v="Patrocinio de actividades o eventos" aria-pressed="false">Patrocinio de actividades o eventos</button><button type="button" class="chip" data-v="Préstamo de espacios e infraestructura" aria-pressed="false">Préstamo de espacios e infraestructura</button><button type="button" class="chip" data-v="Donación de productos o servicios" aria-pressed="false">Donación de productos o servicios</button><button type="button" class="chip" data-v="Alianza institucional o desarrollo de proyectos conjuntos" aria-pressed="false">Alianza institucional o desarrollo de proyectos conjuntos</button><button type="button" class="chip" data-v="Otra forma de apoyo" aria-pressed="false">Otra forma de apoyo</button><button type="button" class="chip" data-v="Me gustaría conocer las opciones disponibles" data-solo aria-pressed="false">Me gustaría conocer las opciones disponibles</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Aportación económica" hidden>
+        <div class="et"><span class="n">8.1</span>¿Qué tipo de aportación te gustaría realizar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="aportacionTipo" role="group"><button type="button" class="chip" data-v="Única" aria-pressed="false">Única</button><button type="button" class="chip" data-v="Recurrente" aria-pressed="false">Recurrente</button><button type="button" class="chip" data-v="Para una actividad o proyecto específico" aria-pressed="false">Para una actividad o proyecto específico</button><button type="button" class="chip" data-v="Por definir" aria-pressed="false">Por definir</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-si="formas:Aportación económica" hidden>
+        <div class="et"><span class="n">8.2</span>Monto aproximado y moneda de la aportación<span class="opc">Opcional</span></div><p class="ayuda-c">Solo como referencia: aquí no se realiza ningún cobro.</p>
+        <input class="in" type="text" data-k="aportacionMonto" name="d_aportacionMonto" placeholder="Ej. 5,000 MXN o 300 USD">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Donación de materiales científicos y educativos|Donación o préstamo de equipamiento científico y tecnológico|Préstamo de espacios e infraestructura|Donación de productos o servicios" hidden>
+        <div class="et"><span class="n">8.3</span>¿Qué materiales, equipos, productos o servicios te gustaría aportar?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="recursosQue" name="d_recursosQue" placeholder="Ej. microscopios, kits de química, impresión de materiales…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Donación de materiales científicos y educativos|Donación o préstamo de equipamiento científico y tecnológico|Préstamo de espacios e infraestructura|Donación de productos o servicios" hidden>
+        <div class="et"><span class="n">8.4</span>Cantidad o descripción de los recursos disponibles<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="recursosCantidad" name="d_recursosCantidad" rows="3" placeholder="Ej. 10 microscopios escolares en buen estado"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Donación de materiales científicos y educativos|Donación o préstamo de equipamiento científico y tecnológico|Préstamo de espacios e infraestructura|Donación de productos o servicios" hidden>
+        <div class="et"><span class="n">8.5</span>¿En qué ciudad se encuentran los recursos?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="recursosCiudad" name="d_recursosCiudad" placeholder="Ej. Ciudad de México">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Donación de materiales científicos y educativos|Donación o préstamo de equipamiento científico y tecnológico|Préstamo de espacios e infraestructura|Donación de productos o servicios" hidden>
+        <div class="et"><span class="n">8.6</span>¿Se trata de una donación, préstamo o prestación de servicios?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="recursosModalidad" data-multi role="group"><button type="button" class="chip" data-v="Donación" aria-pressed="false">Donación</button><button type="button" class="chip" data-v="Préstamo" aria-pressed="false">Préstamo</button><button type="button" class="chip" data-v="Prestación de servicios" aria-pressed="false">Prestación de servicios</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Patrocinio de actividades o eventos|Alianza institucional o desarrollo de proyectos conjuntos" hidden>
+        <div class="et"><span class="n">8.7</span>¿Qué tipo de colaboración te gustaría establecer?<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="colaboracionTipo" name="d_colaboracionTipo" rows="3" placeholder="Ej. patrocinio de una caravana, proyecto conjunto, voluntariado corporativo…"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Patrocinio de actividades o eventos|Alianza institucional o desarrollo de proyectos conjuntos" hidden>
+        <div class="et"><span class="n">8.8</span>¿Existe alguna actividad, comunidad o proyecto específico que te interese apoyar?<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="colaboracionInteres" name="d_colaboracionInteres" rows="3" placeholder="Si aún no lo tienes definido, escríbelo así"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-si="formas:Patrocinio de actividades o eventos|Alianza institucional o desarrollo de proyectos conjuntos" hidden>
+        <div class="et"><span class="n">8.9</span>Sitio web o redes sociales de la organización<span class="opc">Opcional</span></div>
+        <input class="in" type="url" data-k="web" name="d_web" placeholder="https://…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formas:Otra forma de apoyo" hidden>
+        <div class="et"><span class="n">8.10</span>¿Qué otra forma de apoyo?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="formaOtra" name="d_formaOtra" placeholder="Describe cómo te gustaría apoyar">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente sección <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para dar seguimiento a tu propuesta</span></div>
+    </section>
+    <!-- Donante · Sección 3 -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="D" data-seccion="d3" data-titulo="Impacto y colaboración" data-frase="¡Ya casi! Cuéntanos qué te mueve 🔭">
+      <span class="num-p">Sección 3 de 3 · Impacto y colaboración</span>
+      <h2>¿Qué impacto te gustaría generar?</h2>
+      <p class="ayuda">Nos ayuda a orientar tu apoyo hacia donde más te importa.</p>
+      <div class="grupo">
+        <div class="et"><span class="n">9</span>¿Qué causas te gustaría apoyar?<span class="opc">Opcional</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="causas" data-multi role="group"><button type="button" class="chip" data-v="Acceso comunitario a la ciencia" aria-pressed="false">Acceso comunitario a la ciencia</button><button type="button" class="chip" data-v="Educación científica de niñas, niños y adolescentes" aria-pressed="false">Educación científica de niñas, niños y adolescentes</button><button type="button" class="chip" data-v="Participación de mujeres y niñas en STEM" aria-pressed="false">Participación de mujeres y niñas en STEM</button><button type="button" class="chip" data-v="Desarrollo de juventudes" aria-pressed="false">Desarrollo de juventudes</button><button type="button" class="chip" data-v="Inclusión y accesibilidad" aria-pressed="false">Inclusión y accesibilidad</button><button type="button" class="chip" data-v="Ciencia intergeneracional" aria-pressed="false">Ciencia intergeneracional</button><button type="button" class="chip" data-v="Formación de divulgadores científicos" aria-pressed="false">Formación de divulgadores científicos</button><button type="button" class="chip" data-v="Expansión a nuevas comunidades" aria-pressed="false">Expansión a nuevas comunidades</button><button type="button" class="chip" data-v="Fortalecimiento general de Del Barrio al Universo" aria-pressed="false">Fortalecimiento general de Del Barrio al Universo</button><button type="button" class="chip" data-v="Sin preferencia" data-solo aria-pressed="false">Sin preferencia</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">10</span>¿Te interesa apoyar en alguna región específica?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="region" role="group"><button type="button" class="chip" data-v="Ciudad de México y zona metropolitana" aria-pressed="false">Ciudad de México y zona metropolitana</button><button type="button" class="chip" data-v="Yucatán" aria-pressed="false">Yucatán</button><button type="button" class="chip" data-v="Otra región de México" aria-pressed="false">Otra región de México</button><button type="button" class="chip" data-v="Sin preferencia" aria-pressed="false">Sin preferencia</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="region:Otra región de México" hidden>
+        <div class="et"><span class="n">10.1</span>¿Qué región?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="regionOtra" name="d_regionOtra" placeholder="Ej. Oaxaca, Bajío, sureste…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">11</span>Cuéntanos más sobre tu propuesta de apoyo o colaboración<span class="opc">Opcional</span></div>
+        <textarea class="in" data-k="mensaje" name="d_mensaje" rows="4" placeholder="Escribe aquí"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Revisar propuesta <span class="arrow">→</span></button><span class="tip">Los campos marcados como <b>Obligatorio</b> son necesarios para dar seguimiento a tu propuesta</span></div>
+    </section>
+
+
+    <!-- Equipo · Datos personales y de contacto -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e1" data-titulo="Datos personales y de contacto" data-frase="¡Bienvenida, bienvenido! Empecemos por conocerte 💫">
+      <span class="num-p">Datos personales y de contacto</span>
+      <h2>¡Qué gusto que quieras sumarte!</h2>
+      <p class="ayuda">Empecemos por conocerte. No te pediremos documentos ni tu domicilio.</p>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">1</span>Nombre completo<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="nombre" name="e_nombre" placeholder="Tu nombre y apellidos" autocomplete="name">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">2</span>Correo electrónico<span class="req">Obligatorio</span></div>
+        <input class="in" type="email" data-k="correo" name="e_correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">3</span>Número de teléfono o WhatsApp<span class="req">Obligatorio</span></div><p class="ayuda-c">Si es de otro país, inclúyelo con lada internacional (+).</p>
+        <input class="in" type="tel" data-k="whatsapp" name="e_whatsapp" placeholder="10 dígitos, ej. 55 1234 5678" autocomplete="tel">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4</span>Rango de edad<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="edad" role="group"><button type="button" class="chip" data-v="Menor de 18 años" aria-pressed="false">Menor de 18 años</button><button type="button" class="chip" data-v="18 a 24 años" aria-pressed="false">18 a 24 años</button><button type="button" class="chip" data-v="25 a 29 años" aria-pressed="false">25 a 29 años</button><button type="button" class="chip" data-v="30 a 39 años" aria-pressed="false">30 a 39 años</button><button type="button" class="chip" data-v="40 a 59 años" aria-pressed="false">40 a 59 años</button><button type="button" class="chip" data-v="60 años o más" aria-pressed="false">60 años o más</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="bloque tutor" data-si="edad:Menor de 18 años" hidden>
+        <p class="nota-viab">Como eres menor de edad, antes de tu incorporación tu madre, padre o tutor revisará y autorizará tu participación. Escribe sus datos para poder contactarle.</p>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4.1</span>Nombre de tu madre, padre o tutor<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="tutorNombre" name="e_tutorNombre" placeholder="Nombre y apellidos">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4.2</span>Parentesco<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="tutorParentesco" role="group"><button type="button" class="chip" data-v="Madre" aria-pressed="false">Madre</button><button type="button" class="chip" data-v="Padre" aria-pressed="false">Padre</button><button type="button" class="chip" data-v="Tutor/a legal" aria-pressed="false">Tutor/a legal</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4.3</span>Correo de tu madre, padre o tutor<span class="req">Obligatorio</span></div>
+        <input class="in" type="email" data-k="tutorCorreo" name="e_tutorCorreo" placeholder="correo@ejemplo.com">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4.4</span>Teléfono de tu madre, padre o tutor<span class="req">Obligatorio</span></div>
+        <input class="in" type="tel" data-k="tutorTel" name="e_tutorTel" placeholder="10 dígitos">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">4.5</span>Confirmación<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="tutorEnterado" role="group"><button type="button" class="chip" data-v="Mi madre, padre o tutor sabe que me estoy registrando" aria-pressed="false">Mi madre, padre o tutor sabe que me estoy registrando</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">5</span>País de residencia<span class="req">Obligatorio</span></div>
+        <select class="in" data-k="pais" name="e_pais"><option selected>México</option><option>Argentina</option><option>Bolivia</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Cuba</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Estados Unidos</option><option>Guatemala</option><option>Honduras</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro país</option></select>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="pais:México">
+        <div class="et"><span class="n">6</span>Estado<span class="req">Obligatorio</span></div>
+        <select class="in" data-k="estado" name="e_estado" required><option value="" selected disabled>Elige tu estado</option><option>Ciudad de México</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-sino="pais:México" hidden>
+        <div class="et"><span class="n">6</span>Estado, provincia o región<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="estadoExt" name="e_estadoExt" placeholder="Escribe tu estado o región">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">7</span>Municipio, alcaldía o ciudad de residencia<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="municipio" name="e_municipio" placeholder="Ej. Iztapalapa, Mérida…" autocomplete="address-level2">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Perfil académico y profesional -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e2" data-titulo="Perfil académico y profesional" data-frase="Todas las trayectorias suman en el universo 🌌">
+      <span class="num-p">Perfil académico y profesional</span>
+      <h2>¿A qué te dedicas?</h2>
+      <p class="ayuda">No necesitas formación científica para participar: todas las trayectorias suman.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">8</span>¿Cuál es tu ocupación actual?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="ocupacion" data-multi role="group"><button type="button" class="chip" data-v="Estudiante" aria-pressed="false">Estudiante</button><button type="button" class="chip" data-v="Docente" aria-pressed="false">Docente</button><button type="button" class="chip" data-v="Investigador/a" aria-pressed="false">Investigador/a</button><button type="button" class="chip" data-v="Profesional" aria-pressed="false">Profesional</button><button type="button" class="chip" data-v="Divulgador/a de la ciencia" aria-pressed="false">Divulgador/a de la ciencia</button><button type="button" class="chip" data-v="Emprendedor/a" aria-pressed="false">Emprendedor/a</button><button type="button" class="chip" data-v="Trabajador/a independiente" aria-pressed="false">Trabajador/a independiente</button><button type="button" class="chip" data-v="Persona jubilada" aria-pressed="false">Persona jubilada</button><button type="button" class="chip" data-v="Actualmente sin ocupación laboral o académica" data-solo aria-pressed="false">Actualmente sin ocupación laboral o académica</button><button type="button" class="chip" data-v="Otra" aria-pressed="false">Otra</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="ocupacion:Otra" hidden>
+        <div class="et"><span class="n">8.1</span>¿Cuál?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="ocupacionOtra" name="e_ocupacionOtra" placeholder="Cuéntanos tu ocupación">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">9</span>¿Cuál es tu último grado de estudios o nivel educativo actual?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="estudios" role="group"><button type="button" class="chip" data-v="Educación básica" aria-pressed="false">Educación básica</button><button type="button" class="chip" data-v="Educación media superior" aria-pressed="false">Educación media superior</button><button type="button" class="chip" data-v="Carrera técnica" aria-pressed="false">Carrera técnica</button><button type="button" class="chip" data-v="Licenciatura o ingeniería" aria-pressed="false">Licenciatura o ingeniería</button><button type="button" class="chip" data-v="Especialidad" aria-pressed="false">Especialidad</button><button type="button" class="chip" data-v="Maestría" aria-pressed="false">Maestría</button><button type="button" class="chip" data-v="Doctorado" aria-pressed="false">Doctorado</button><button type="button" class="chip" data-v="Otro" aria-pressed="false">Otro</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="estudios:Otro" hidden>
+        <div class="et"><span class="n">9.1</span>¿Cuál?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="estudiosOtro" name="e_estudiosOtro" placeholder="Escribe tu nivel de estudios">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">10</span>¿Cuál es tu carrera, profesión, especialidad o área de formación?<span class="req">Obligatorio</span></div><p class="ayuda-c">Si aún no eliges carrera, escribe “Aún no”.</p>
+        <input class="in" type="text" data-k="formacion" name="e_formacion" placeholder="Ej. Biología, diseño gráfico, bachillerato…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">11</span>Institución educativa, empresa u organización a la que perteneces<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="institucion" name="e_institucion" placeholder="Ej. UNAM, empresa, colectivo…" autocomplete="organization">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">12</span>LinkedIn, portafolio, sitio web o redes profesionales<span class="opc">Opcional</span></div>
+        <input class="in" type="url" data-k="perfilWeb" name="e_perfilWeb" placeholder="https://…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Áreas de participación -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e3" data-titulo="Áreas de participación" data-frase="Hay un lugar para ti en esta caravana 🚀">
+      <span class="num-p">Áreas de participación</span>
+      <h2>¿Cómo te gustaría colaborar?</h2>
+      <p class="ayuda">Elige todas las áreas que te interesen.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">13</span>¿En qué áreas te gustaría colaborar con Del Barrio al Universo?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips tarjetas" data-k="areas" data-multi role="group"><button type="button" class="chip opt-card" data-v="Voluntariado y staff" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg><span class="t-tit"><span class="t-num">01</span>Voluntariado y staff</span><small>Apoya la organización y realización de caravanas científicas, festivales y eventos mediante actividades de logística, preparación de materiales, atención al público y acompañamiento de participantes.</small></button><button type="button" class="chip opt-card" data-v="Facilitación científica" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t-tit"><span class="t-num">02</span>Facilitación científica</span><small>Comparte tus conocimientos mediante talleres, demostraciones, experimentos, juegos científicos y experiencias de observación astronómica.</small></button><button type="button" class="chip opt-card" data-v="Charlas y divulgación oral" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span class="t-tit"><span class="t-num">03</span>Charlas y divulgación oral</span><small>Acerca la ciencia a distintos públicos mediante pláticas, conferencias, conversatorios y otras experiencias de comunicación científica.</small></button><button type="button" class="chip opt-card" data-v="Comunicación, diseño y creatividad" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="t-tit"><span class="t-num">04</span>Comunicación, diseño y creatividad</span><small>Contribuye a la creación de materiales gráficos, contenidos digitales, recursos educativos, fotografía, video y estrategias de difusión.</small></button><button type="button" class="chip opt-card" data-v="Desarrollo científico, educativo y evaluación" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3M8 12.5l2-2 1.6 1.6 2.4-3"/></svg><span class="t-tit"><span class="t-num">05</span>Desarrollo científico, educativo y evaluación</span><small>Participa en el diseño de experiencias científicas, revisión de contenidos, desarrollo de metodologías educativas, investigación y evaluación del impacto de nuestras actividades.</small></button><button type="button" class="chip opt-card" data-v="Planeación, gestión y vinculación" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.3 5.3M12 12l5.3 5.3"/></svg><span class="t-tit"><span class="t-num">06</span>Planeación, gestión y vinculación</span><small>Contribuye a la planeación de proyectos, coordinación de equipos, gestión de recursos, construcción de alianzas y fortalecimiento de comunidades y sedes.</small></button><button type="button" class="chip opt-card ancha" data-v="Me gustaría explorar diferentes formas de participar" data-solo aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.8 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg><span class="t-tit">Me gustaría explorar diferentes formas de participar</span></button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" id="grupoPrimera" hidden>
+        <div class="et"><span class="n">14</span>De las áreas que seleccionaste, ¿cuál sería tu primera opción para colaborar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="primera" role="group"></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Conocimientos y áreas de especialización -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e4" data-titulo="Conocimientos y áreas de especialización" data-frase="Cuéntame qué sabes: ¡todo conocimiento cuenta! 🧪">
+      <span class="num-p">Conocimientos y áreas de especialización</span>
+      <h2>¿En qué áreas tienes conocimientos?</h2>
+      <p class="ayuda">Abre las categorías que te interesen y elige lo que conozcas por formación, trabajo o experiencia.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">15</span>¿En qué áreas tienes conocimientos, formación o experiencia?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones en distintas categorías.</p>
+        <div class="chips cats" data-k="conocimientos" data-multi role="group"><details class="cat"><summary><span>Ciencias naturales y experimentales</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Biología" data-c="Ciencias naturales y experimentales" aria-pressed="false">Biología</button><button type="button" class="chip" data-v="Bioquímica" data-c="Ciencias naturales y experimentales" aria-pressed="false">Bioquímica</button><button type="button" class="chip" data-v="Biotecnología" data-c="Ciencias naturales y experimentales" aria-pressed="false">Biotecnología</button><button type="button" class="chip" data-v="Química" data-c="Ciencias naturales y experimentales" aria-pressed="false">Química</button><button type="button" class="chip" data-v="Física" data-c="Ciencias naturales y experimentales" aria-pressed="false">Física</button><button type="button" class="chip" data-v="Matemáticas" data-c="Ciencias naturales y experimentales" aria-pressed="false">Matemáticas</button><button type="button" class="chip" data-v="Neurociencias" data-c="Ciencias naturales y experimentales" aria-pressed="false">Neurociencias</button><button type="button" class="chip" data-v="Ciencias ambientales" data-c="Ciencias naturales y experimentales" aria-pressed="false">Ciencias ambientales</button><button type="button" class="chip" data-v="Ecología y sostenibilidad" data-c="Ciencias naturales y experimentales" aria-pressed="false">Ecología y sostenibilidad</button></div></details><details class="cat"><summary><span>Astronomía y ciencias espaciales</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Astronomía" data-c="Astronomía y ciencias espaciales" aria-pressed="false">Astronomía</button><button type="button" class="chip" data-v="Astrofísica" data-c="Astronomía y ciencias espaciales" aria-pressed="false">Astrofísica</button><button type="button" class="chip" data-v="Ciencias planetarias" data-c="Astronomía y ciencias espaciales" aria-pressed="false">Ciencias planetarias</button><button type="button" class="chip" data-v="Exploración espacial" data-c="Astronomía y ciencias espaciales" aria-pressed="false">Exploración espacial</button><button type="button" class="chip" data-v="Observación astronómica" data-c="Astronomía y ciencias espaciales" aria-pressed="false">Observación astronómica</button></div></details><details class="cat"><summary><span>Tecnología e ingeniería</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Programación" data-c="Tecnología e ingeniería" aria-pressed="false">Programación</button><button type="button" class="chip" data-v="Desarrollo de software" data-c="Tecnología e ingeniería" aria-pressed="false">Desarrollo de software</button><button type="button" class="chip" data-v="Desarrollo web y aplicaciones" data-c="Tecnología e ingeniería" aria-pressed="false">Desarrollo web y aplicaciones</button><button type="button" class="chip" data-v="Inteligencia artificial" data-c="Tecnología e ingeniería" aria-pressed="false">Inteligencia artificial</button><button type="button" class="chip" data-v="Aprendizaje automático" data-c="Tecnología e ingeniería" aria-pressed="false">Aprendizaje automático</button><button type="button" class="chip" data-v="Ciencia y análisis de datos" data-c="Tecnología e ingeniería" aria-pressed="false">Ciencia y análisis de datos</button><button type="button" class="chip" data-v="Ciberseguridad" data-c="Tecnología e ingeniería" aria-pressed="false">Ciberseguridad</button><button type="button" class="chip" data-v="Computación en la nube" data-c="Tecnología e ingeniería" aria-pressed="false">Computación en la nube</button><button type="button" class="chip" data-v="Robótica" data-c="Tecnología e ingeniería" aria-pressed="false">Robótica</button><button type="button" class="chip" data-v="Electrónica" data-c="Tecnología e ingeniería" aria-pressed="false">Electrónica</button><button type="button" class="chip" data-v="Ingeniería" data-c="Tecnología e ingeniería" aria-pressed="false">Ingeniería</button><button type="button" class="chip" data-v="Fabricación digital e impresión 3D" data-c="Tecnología e ingeniería" aria-pressed="false">Fabricación digital e impresión 3D</button></div></details><details class="cat"><summary><span>Salud y bienestar</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Medicina" data-c="Salud y bienestar" aria-pressed="false">Medicina</button><button type="button" class="chip" data-v="Psicología" data-c="Salud y bienestar" aria-pressed="false">Psicología</button><button type="button" class="chip" data-v="Salud mental" data-c="Salud y bienestar" aria-pressed="false">Salud mental</button><button type="button" class="chip" data-v="Educación socioemocional" data-c="Salud y bienestar" aria-pressed="false">Educación socioemocional</button><button type="button" class="chip" data-v="Nutrición" data-c="Salud y bienestar" aria-pressed="false">Nutrición</button><button type="button" class="chip" data-v="Salud pública" data-c="Salud y bienestar" aria-pressed="false">Salud pública</button><button type="button" class="chip" data-v="Enfermería" data-c="Salud y bienestar" aria-pressed="false">Enfermería</button><button type="button" class="chip" data-v="Promoción de la salud" data-c="Salud y bienestar" aria-pressed="false">Promoción de la salud</button><button type="button" class="chip" data-v="Educación sexual integral" data-c="Salud y bienestar" aria-pressed="false">Educación sexual integral</button><button type="button" class="chip" data-v="Neurodiversidad" data-c="Salud y bienestar" aria-pressed="false">Neurodiversidad</button></div></details><details class="cat"><summary><span>Educación y ciencias sociales</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Pedagogía" data-c="Educación y ciencias sociales" aria-pressed="false">Pedagogía</button><button type="button" class="chip" data-v="Educación" data-c="Educación y ciencias sociales" aria-pressed="false">Educación</button><button type="button" class="chip" data-v="Comunicación pública de la ciencia" data-c="Educación y ciencias sociales" aria-pressed="false">Comunicación pública de la ciencia</button><button type="button" class="chip" data-v="Ciencias sociales y humanidades" data-c="Educación y ciencias sociales" aria-pressed="false">Ciencias sociales y humanidades</button><button type="button" class="chip" data-v="Desarrollo comunitario" data-c="Educación y ciencias sociales" aria-pressed="false">Desarrollo comunitario</button><button type="button" class="chip" data-v="Derechos humanos" data-c="Educación y ciencias sociales" aria-pressed="false">Derechos humanos</button><button type="button" class="chip" data-v="Perspectiva de género" data-c="Educación y ciencias sociales" aria-pressed="false">Perspectiva de género</button><button type="button" class="chip" data-v="Inclusión y accesibilidad" data-c="Educación y ciencias sociales" aria-pressed="false">Inclusión y accesibilidad</button></div></details><details class="cat"><summary><span>Comunicación y creatividad</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Comunicación" data-c="Comunicación y creatividad" aria-pressed="false">Comunicación</button><button type="button" class="chip" data-v="Diseño gráfico" data-c="Comunicación y creatividad" aria-pressed="false">Diseño gráfico</button><button type="button" class="chip" data-v="Ilustración" data-c="Comunicación y creatividad" aria-pressed="false">Ilustración</button><button type="button" class="chip" data-v="Artes" data-c="Comunicación y creatividad" aria-pressed="false">Artes</button><button type="button" class="chip" data-v="Fotografía" data-c="Comunicación y creatividad" aria-pressed="false">Fotografía</button><button type="button" class="chip" data-v="Producción audiovisual" data-c="Comunicación y creatividad" aria-pressed="false">Producción audiovisual</button><button type="button" class="chip" data-v="Marketing y comunicación digital" data-c="Comunicación y creatividad" aria-pressed="false">Marketing y comunicación digital</button></div></details><details class="cat"><summary><span>Gestión e innovación</span><span class="cuenta" hidden></span></summary><div class="cat-chips"><button type="button" class="chip" data-v="Administración" data-c="Gestión e innovación" aria-pressed="false">Administración</button><button type="button" class="chip" data-v="Gestión de proyectos" data-c="Gestión e innovación" aria-pressed="false">Gestión de proyectos</button><button type="button" class="chip" data-v="Planeación estratégica" data-c="Gestión e innovación" aria-pressed="false">Planeación estratégica</button><button type="button" class="chip" data-v="Emprendimiento" data-c="Gestión e innovación" aria-pressed="false">Emprendimiento</button><button type="button" class="chip" data-v="Innovación" data-c="Gestión e innovación" aria-pressed="false">Innovación</button><button type="button" class="chip" data-v="Gestión de comunidades" data-c="Gestión e innovación" aria-pressed="false">Gestión de comunidades</button><button type="button" class="chip" data-v="Vinculación institucional" data-c="Gestión e innovación" aria-pressed="false">Vinculación institucional</button><button type="button" class="chip" data-v="Evaluación de impacto" data-c="Gestión e innovación" aria-pressed="false">Evaluación de impacto</button></div></details><div class="cat-extra"><button type="button" class="chip" data-v="Otra área" aria-pressed="false">Otra área</button><button type="button" class="chip" data-v="Estoy explorando diferentes áreas de conocimiento" data-solo aria-pressed="false">Estoy explorando diferentes áreas de conocimiento</button></div></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="conocimientos:Otra área" hidden>
+        <div class="et"><span class="n">15.1</span>¿Qué otra área?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="conocimientoOtra" name="e_conocimientoOtra" placeholder="Escribe el área">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Habilidades técnicas y prácticas -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e5" data-titulo="Habilidades técnicas y prácticas" data-frase="Las habilidades también se aprenden haciendo 🔧">
+      <span class="num-p">Habilidades técnicas y prácticas</span>
+      <h2>¿Qué sabes hacer?</h2>
+      <p class="ayuda">Elige primero las categorías y después tus habilidades. Pueden ser distintas a tu carrera: muchas se aprenden en la práctica.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">16</span>¿Con qué habilidades prácticas cuentas actualmente?<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las categorías que apliquen.</p>
+        <div class="chips tarjetas compactas" data-k="catHab" data-multi role="group"><button type="button" class="chip opt-card" data-v="Astronomía y manejo de telescopios" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l13-5.5 1.8 4-13 5.5zM16.5 8l2.5-1 1.8 4-2.5 1M10 16l-2.5 5M11.5 15.5L14 21"/></svg><span class="t-tit">Astronomía y manejo de telescopios</span></button><button type="button" class="chip opt-card" data-v="Tecnología y habilidades digitales" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9.5 8.5L7.5 10l2 1.5M14.5 8.5l2 1.5-2 1.5"/></svg><span class="t-tit">Tecnología y habilidades digitales</span></button><button type="button" class="chip opt-card" data-v="Psicología, salud mental y bienestar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-4.5 3.3 9 2.2-4.5H21"/></svg><span class="t-tit">Psicología, salud mental y bienestar</span></button><button type="button" class="chip opt-card" data-v="Ciencia experimental" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t-tit">Ciencia experimental</span></button><button type="button" class="chip opt-card" data-v="Educación y divulgación científica" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5V5.5M8 7.5h8"/></svg><span class="t-tit">Educación y divulgación científica</span></button><button type="button" class="chip opt-card" data-v="Comunicación, diseño y producción audiovisual" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><span class="t-tit">Comunicación, diseño y producción audiovisual</span></button><button type="button" class="chip opt-card" data-v="Investigación y evaluación de impacto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg><span class="t-tit">Investigación y evaluación de impacto</span></button><button type="button" class="chip opt-card" data-v="Planeación, gestión y vinculación" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.3 5.3M12 12l5.3 5.3"/></svg><span class="t-tit">Planeación, gestión y vinculación</span></button><button type="button" class="chip opt-card" data-v="Logística y operación" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4zM3 7.5l9 4 9-4M12 11.5v9"/></svg><span class="t-tit">Logística y operación</span></button><button type="button" class="chip opt-card" data-v="Otras habilidades" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="t-tit">Otras habilidades</span></button><button type="button" class="chip opt-card ancha" data-v="No tengo experiencia previa, pero me gustaría aprender" data-solo aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg><span class="t-tit">No tengo experiencia previa, pero me gustaría aprender</span></button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Astronomía y manejo de telescopios" hidden>
+        <div class="et"><span class="n">16.1</span>Habilidades en astronomía y manejo de telescopios<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_astro" data-c="Astronomía y manejo de telescopios" data-multi role="group"><button type="button" class="chip" data-v="Montaje y desmontaje de telescopios" aria-pressed="false">Montaje y desmontaje de telescopios</button><button type="button" class="chip" data-v="Operación de telescopios" aria-pressed="false">Operación de telescopios</button><button type="button" class="chip" data-v="Alineación y calibración de telescopios" aria-pressed="false">Alineación y calibración de telescopios</button><button type="button" class="chip" data-v="Manejo de telescopios manuales" aria-pressed="false">Manejo de telescopios manuales</button><button type="button" class="chip" data-v="Manejo de telescopios motorizados o computarizados" aria-pressed="false">Manejo de telescopios motorizados o computarizados</button><button type="button" class="chip" data-v="Identificación de objetos celestes y constelaciones" aria-pressed="false">Identificación de objetos celestes y constelaciones</button><button type="button" class="chip" data-v="Observación solar segura" aria-pressed="false">Observación solar segura</button><button type="button" class="chip" data-v="Astrofotografía" aria-pressed="false">Astrofotografía</button><button type="button" class="chip" data-v="Manejo de software astronómico" aria-pressed="false">Manejo de software astronómico</button><button type="button" class="chip" data-v="Facilitación de actividades de observación astronómica" aria-pressed="false">Facilitación de actividades de observación astronómica</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="bloque" data-si="hab_astro:Montaje y desmontaje de telescopios|Operación de telescopios|Alineación y calibración de telescopios|Manejo de telescopios manuales|Manejo de telescopios motorizados o computarizados" hidden>
+      <div class="grupo">
+        <div class="et">¿Con qué tipos o modelos de telescopios tienes experiencia?<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="telModelos" name="e_telModelos" placeholder="Ej. Dobsoniano 8&quot;, refractor 70 mm, Celestron NexStar…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Cuentas con un telescopio propio o acceso a alguno?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="telPropio" role="group"><button type="button" class="chip" data-v="Sí, tengo telescopio propio" aria-pressed="false">Sí, tengo telescopio propio</button><button type="button" class="chip" data-v="Tengo acceso a uno" aria-pressed="false">Tengo acceso a uno</button><button type="button" class="chip" data-v="No" aria-pressed="false">No</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes experiencia coordinando observaciones astronómicas para público general?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="telCoordina" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1" data-si="hab_astro:Observación solar segura" hidden>
+        <div class="et">¿Cuentas con formación específica en observación solar segura?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="solarFormacion" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Tecnología y habilidades digitales" hidden>
+        <div class="et"><span class="n">16.2</span>Habilidades en tecnología y habilidades digitales<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_tec" data-c="Tecnología y habilidades digitales" data-multi role="group"><button type="button" class="chip" data-v="Programación" aria-pressed="false">Programación</button><button type="button" class="chip" data-v="Desarrollo frontend" aria-pressed="false">Desarrollo frontend</button><button type="button" class="chip" data-v="Desarrollo backend" aria-pressed="false">Desarrollo backend</button><button type="button" class="chip" data-v="Desarrollo de aplicaciones móviles" aria-pressed="false">Desarrollo de aplicaciones móviles</button><button type="button" class="chip" data-v="Diseño UX/UI" aria-pressed="false">Diseño UX/UI</button><button type="button" class="chip" data-v="Administración de sitios web" aria-pressed="false">Administración de sitios web</button><button type="button" class="chip" data-v="Gestión de bases de datos" aria-pressed="false">Gestión de bases de datos</button><button type="button" class="chip" data-v="Inteligencia artificial generativa" aria-pressed="false">Inteligencia artificial generativa</button><button type="button" class="chip" data-v="Desarrollo de soluciones con inteligencia artificial" aria-pressed="false">Desarrollo de soluciones con inteligencia artificial</button><button type="button" class="chip" data-v="Aprendizaje automático" aria-pressed="false">Aprendizaje automático</button><button type="button" class="chip" data-v="Ciencia y visualización de datos" aria-pressed="false">Ciencia y visualización de datos</button><button type="button" class="chip" data-v="Automatización de procesos" aria-pressed="false">Automatización de procesos</button><button type="button" class="chip" data-v="Ciberseguridad" aria-pressed="false">Ciberseguridad</button><button type="button" class="chip" data-v="Seguridad y privacidad digital" aria-pressed="false">Seguridad y privacidad digital</button><button type="button" class="chip" data-v="Computación en la nube" aria-pressed="false">Computación en la nube</button><button type="button" class="chip" data-v="Robótica y electrónica" aria-pressed="false">Robótica y electrónica</button><button type="button" class="chip" data-v="Arduino, Raspberry Pi o similares" aria-pressed="false">Arduino, Raspberry Pi o similares</button><button type="button" class="chip" data-v="Modelado e impresión 3D" aria-pressed="false">Modelado e impresión 3D</button><button type="button" class="chip" data-v="Desarrollo de herramientas educativas digitales" aria-pressed="false">Desarrollo de herramientas educativas digitales</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="bloque" data-si="catHab:Tecnología y habilidades digitales" hidden>
+      <div class="grupo">
+        <div class="et">¿Qué lenguajes de programación, plataformas, herramientas o tecnologías manejas?<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="tecHerramientas" name="e_tecHerramientas" placeholder="Ej. Python, JavaScript, Figma, AWS…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has desarrollado algún proyecto tecnológico que te gustaría compartir?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="tecProyecto" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-si="tecProyecto:Sí" hidden>
+        <div class="et">Cuéntanos brevemente de tu proyecto<span class="opc">Opcional</span></div>
+        <textarea class="in" data-k="tecProyectoDesc" name="e_tecProyectoDesc" rows="2" placeholder="¿Qué hace y para quién?"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et">Enlace a GitHub, portafolio o proyectos tecnológicos<span class="opc">Opcional</span></div>
+        <input class="in" type="url" data-k="tecLink" name="e_tecLink" placeholder="https://…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Psicología, salud mental y bienestar" hidden>
+        <div class="et"><span class="n">16.3</span>Habilidades en psicología, salud mental y bienestar<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_salud" data-c="Psicología, salud mental y bienestar" data-multi role="group"><button type="button" class="chip" data-v="Psicoeducación" aria-pressed="false">Psicoeducación</button><button type="button" class="chip" data-v="Educación socioemocional" aria-pressed="false">Educación socioemocional</button><button type="button" class="chip" data-v="Promoción de la salud mental" aria-pressed="false">Promoción de la salud mental</button><button type="button" class="chip" data-v="Facilitación de actividades de bienestar" aria-pressed="false">Facilitación de actividades de bienestar</button><button type="button" class="chip" data-v="Prevención y promoción de la salud" aria-pressed="false">Prevención y promoción de la salud</button><button type="button" class="chip" data-v="Primeros auxilios psicológicos" aria-pressed="false">Primeros auxilios psicológicos</button><button type="button" class="chip" data-v="Primeros auxilios físicos" aria-pressed="false">Primeros auxilios físicos</button><button type="button" class="chip" data-v="Educación sexual integral" aria-pressed="false">Educación sexual integral</button><button type="button" class="chip" data-v="Neurodiversidad e inclusión" aria-pressed="false">Neurodiversidad e inclusión</button><button type="button" class="chip" data-v="Comunicación sobre temas de salud" aria-pressed="false">Comunicación sobre temas de salud</button><button type="button" class="chip" data-v="Diseño de actividades educativas sobre salud y bienestar" aria-pressed="false">Diseño de actividades educativas sobre salud y bienestar</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="bloque" data-si="catHab:Psicología, salud mental y bienestar" hidden>
+        <p class="nota-viab">Seleccionar estas habilidades no te acredita para brindar atención clínica, psicológica o médica: en Del Barrio al Universo las actividades de salud y bienestar son educativas y preventivas.</p>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Con qué públicos tienes experiencia trabajando?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="saludPublicos" data-multi role="group"><button type="button" class="chip" data-v="Infancias" aria-pressed="false">Infancias</button><button type="button" class="chip" data-v="Adolescentes" aria-pressed="false">Adolescentes</button><button type="button" class="chip" data-v="Juventudes" aria-pressed="false">Juventudes</button><button type="button" class="chip" data-v="Personas adultas" aria-pressed="false">Personas adultas</button><button type="button" class="chip" data-v="Personas adultas mayores" aria-pressed="false">Personas adultas mayores</button><button type="button" class="chip" data-v="Familias" aria-pressed="false">Familias</button><button type="button" class="chip" data-v="Docentes" aria-pressed="false">Docentes</button><button type="button" class="chip" data-v="Personas con discapacidad" aria-pressed="false">Personas con discapacidad</button><button type="button" class="chip" data-v="Público general" aria-pressed="false">Público general</button><button type="button" class="chip" data-v="Aún no he trabajado con públicos" data-solo aria-pressed="false">Aún no he trabajado con públicos</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Cuentas con formación, certificaciones o experiencia profesional relacionada con las habilidades seleccionadas?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="saludFormacion" role="group"><button type="button" class="chip" data-v="Sí, formación profesional" aria-pressed="false">Sí, formación profesional</button><button type="button" class="chip" data-v="Sí, curso o certificación" aria-pressed="false">Sí, curso o certificación</button><button type="button" class="chip" data-v="Experiencia práctica sin certificación" aria-pressed="false">Experiencia práctica sin certificación</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-sino="saludFormacion:Aún no" hidden>
+        <div class="et">Cuéntanos cuál<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="saludFormacionDesc" name="e_saludFormacionDesc" placeholder="Ej. Licenciatura en Psicología, certificación en primeros auxilios…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et">¿Qué temáticas de salud o bienestar podrías abordar mediante actividades educativas?<span class="opc">Opcional</span></div>
+        <textarea class="in" data-k="saludTemas" name="e_saludTemas" rows="2" placeholder="Ej. manejo de emociones, hábitos de sueño…"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Ciencia experimental" hidden>
+        <div class="et"><span class="n">16.4</span>Habilidades en ciencia experimental<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_exp" data-c="Ciencia experimental" data-multi role="group"><button type="button" class="chip" data-v="Manejo de microscopios" aria-pressed="false">Manejo de microscopios</button><button type="button" class="chip" data-v="Técnicas de laboratorio" aria-pressed="false">Técnicas de laboratorio</button><button type="button" class="chip" data-v="Diseño de experimentos" aria-pressed="false">Diseño de experimentos</button><button type="button" class="chip" data-v="Preparación de demostraciones científicas" aria-pressed="false">Preparación de demostraciones científicas</button><button type="button" class="chip" data-v="Manejo seguro de materiales y reactivos" aria-pressed="false">Manejo seguro de materiales y reactivos</button><button type="button" class="chip" data-v="Preparación de materiales científicos" aria-pressed="false">Preparación de materiales científicos</button><button type="button" class="chip" data-v="Revisión de literatura científica" aria-pressed="false">Revisión de literatura científica</button><button type="button" class="chip" data-v="Interpretación de resultados científicos" aria-pressed="false">Interpretación de resultados científicos</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Educación y divulgación científica" hidden>
+        <div class="et"><span class="n">16.5</span>Habilidades en educación y divulgación científica<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_edu" data-c="Educación y divulgación científica" data-multi role="group"><button type="button" class="chip" data-v="Diseño de talleres" aria-pressed="false">Diseño de talleres</button><button type="button" class="chip" data-v="Facilitación de actividades educativas" aria-pressed="false">Facilitación de actividades educativas</button><button type="button" class="chip" data-v="Comunicación oral" aria-pressed="false">Comunicación oral</button><button type="button" class="chip" data-v="Manejo de grupos" aria-pressed="false">Manejo de grupos</button><button type="button" class="chip" data-v="Diseño de juegos científicos" aria-pressed="false">Diseño de juegos científicos</button><button type="button" class="chip" data-v="Creación de materiales didácticos" aria-pressed="false">Creación de materiales didácticos</button><button type="button" class="chip" data-v="Adaptación de contenidos científicos a distintos públicos" aria-pressed="false">Adaptación de contenidos científicos a distintos públicos</button><button type="button" class="chip" data-v="Diseño de experiencias de aprendizaje" aria-pressed="false">Diseño de experiencias de aprendizaje</button><button type="button" class="chip" data-v="Enseñanza a niñas y niños" aria-pressed="false">Enseñanza a niñas y niños</button><button type="button" class="chip" data-v="Enseñanza a adolescentes y juventudes" aria-pressed="false">Enseñanza a adolescentes y juventudes</button><button type="button" class="chip" data-v="Trabajo con personas adultas mayores" aria-pressed="false">Trabajo con personas adultas mayores</button><button type="button" class="chip" data-v="Facilitación de actividades intergeneracionales" aria-pressed="false">Facilitación de actividades intergeneracionales</button><button type="button" class="chip" data-v="Adaptación de actividades para personas con discapacidad" aria-pressed="false">Adaptación de actividades para personas con discapacidad</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Comunicación, diseño y producción audiovisual" hidden>
+        <div class="et"><span class="n">16.6</span>Habilidades en comunicación, diseño y producción audiovisual<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_com" data-c="Comunicación, diseño y producción audiovisual" data-multi role="group"><button type="button" class="chip" data-v="Diseño gráfico" aria-pressed="false">Diseño gráfico</button><button type="button" class="chip" data-v="Ilustración científica" aria-pressed="false">Ilustración científica</button><button type="button" class="chip" data-v="Fotografía" aria-pressed="false">Fotografía</button><button type="button" class="chip" data-v="Grabación de video" aria-pressed="false">Grabación de video</button><button type="button" class="chip" data-v="Edición de video" aria-pressed="false">Edición de video</button><button type="button" class="chip" data-v="Animación digital" aria-pressed="false">Animación digital</button><button type="button" class="chip" data-v="Redacción de contenidos" aria-pressed="false">Redacción de contenidos</button><button type="button" class="chip" data-v="Edición de textos" aria-pressed="false">Edición de textos</button><button type="button" class="chip" data-v="Creación de materiales educativos" aria-pressed="false">Creación de materiales educativos</button><button type="button" class="chip" data-v="Gestión de redes sociales" aria-pressed="false">Gestión de redes sociales</button><button type="button" class="chip" data-v="Estrategias de comunicación" aria-pressed="false">Estrategias de comunicación</button><button type="button" class="chip" data-v="Diseño de campañas de difusión" aria-pressed="false">Diseño de campañas de difusión</button><button type="button" class="chip" data-v="Comunicación institucional" aria-pressed="false">Comunicación institucional</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-si="catHab:Comunicación, diseño y producción audiovisual" hidden>
+        <div class="et">¿Qué programas, plataformas y herramientas utilizas?<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="comHerramientas" name="e_comHerramientas" placeholder="Ej. Illustrator, Canva, Premiere, CapCut…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Investigación y evaluación de impacto" hidden>
+        <div class="et"><span class="n">16.7</span>Habilidades en investigación y evaluación de impacto<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_inv" data-c="Investigación y evaluación de impacto" data-multi role="group"><button type="button" class="chip" data-v="Diseño de encuestas y cuestionarios" aria-pressed="false">Diseño de encuestas y cuestionarios</button><button type="button" class="chip" data-v="Diseño de instrumentos de evaluación" aria-pressed="false">Diseño de instrumentos de evaluación</button><button type="button" class="chip" data-v="Investigación cualitativa" aria-pressed="false">Investigación cualitativa</button><button type="button" class="chip" data-v="Investigación cuantitativa" aria-pressed="false">Investigación cuantitativa</button><button type="button" class="chip" data-v="Análisis estadístico" aria-pressed="false">Análisis estadístico</button><button type="button" class="chip" data-v="Evaluación de aprendizajes" aria-pressed="false">Evaluación de aprendizajes</button><button type="button" class="chip" data-v="Evaluación de proyectos" aria-pressed="false">Evaluación de proyectos</button><button type="button" class="chip" data-v="Evaluación de impacto social" aria-pressed="false">Evaluación de impacto social</button><button type="button" class="chip" data-v="Desarrollo de indicadores" aria-pressed="false">Desarrollo de indicadores</button><button type="button" class="chip" data-v="Sistematización de experiencias" aria-pressed="false">Sistematización de experiencias</button><button type="button" class="chip" data-v="Elaboración de informes y reportes" aria-pressed="false">Elaboración de informes y reportes</button><button type="button" class="chip" data-v="Visualización de resultados" aria-pressed="false">Visualización de resultados</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Planeación, gestión y vinculación" hidden>
+        <div class="et"><span class="n">16.8</span>Habilidades en planeación, gestión y vinculación<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_plan" data-c="Planeación, gestión y vinculación" data-multi role="group"><button type="button" class="chip" data-v="Gestión de proyectos" aria-pressed="false">Gestión de proyectos</button><button type="button" class="chip" data-v="Planeación estratégica" aria-pressed="false">Planeación estratégica</button><button type="button" class="chip" data-v="Organización de eventos" aria-pressed="false">Organización de eventos</button><button type="button" class="chip" data-v="Gestión de presupuestos" aria-pressed="false">Gestión de presupuestos</button><button type="button" class="chip" data-v="Coordinación de equipos" aria-pressed="false">Coordinación de equipos</button><button type="button" class="chip" data-v="Coordinación de voluntariado" aria-pressed="false">Coordinación de voluntariado</button><button type="button" class="chip" data-v="Gestión de comunidades" aria-pressed="false">Gestión de comunidades</button><button type="button" class="chip" data-v="Vinculación institucional" aria-pressed="false">Vinculación institucional</button><button type="button" class="chip" data-v="Construcción de alianzas" aria-pressed="false">Construcción de alianzas</button><button type="button" class="chip" data-v="Elaboración de propuestas de financiamiento" aria-pressed="false">Elaboración de propuestas de financiamiento</button><button type="button" class="chip" data-v="Procuración de fondos" aria-pressed="false">Procuración de fondos</button><button type="button" class="chip" data-v="Administración de recursos" aria-pressed="false">Administración de recursos</button><button type="button" class="chip" data-v="Documentación y seguimiento de proyectos" aria-pressed="false">Documentación y seguimiento de proyectos</button><button type="button" class="chip" data-v="Desarrollo de procesos y manuales" aria-pressed="false">Desarrollo de procesos y manuales</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Logística y operación" hidden>
+        <div class="et"><span class="n">16.9</span>Habilidades en logística y operación<span class="req">Obligatorio</span></div><p class="ayuda-c">Elige las que puedas realizar hoy.</p>
+        <div class="chips" data-k="hab_log" data-c="Logística y operación" data-multi role="group"><button type="button" class="chip" data-v="Registro y atención de participantes" aria-pressed="false">Registro y atención de participantes</button><button type="button" class="chip" data-v="Montaje y desmontaje de espacios" aria-pressed="false">Montaje y desmontaje de espacios</button><button type="button" class="chip" data-v="Inventario y gestión de materiales" aria-pressed="false">Inventario y gestión de materiales</button><button type="button" class="chip" data-v="Preparación de kits educativos" aria-pressed="false">Preparación de kits educativos</button><button type="button" class="chip" data-v="Coordinación logística" aria-pressed="false">Coordinación logística</button><button type="button" class="chip" data-v="Atención al público" aria-pressed="false">Atención al público</button><button type="button" class="chip" data-v="Distribución de materiales" aria-pressed="false">Distribución de materiales</button><button type="button" class="chip" data-v="Manejo de proveedores" aria-pressed="false">Manejo de proveedores</button><button type="button" class="chip" data-v="Apoyo técnico durante eventos" aria-pressed="false">Apoyo técnico durante eventos</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="catHab:Otras habilidades" hidden>
+        <div class="et"><span class="n">16.10</span>¿Qué otras habilidades tienes?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="habOtras" name="e_habOtras" placeholder="Escríbelas separadas por comas">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Nivel de dominio -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e6" data-titulo="Nivel de dominio" data-frase="Sin presión: todo nivel es bienvenido ⭐">
+      <span class="num-p">Nivel de dominio</span>
+      <h2>¿Cuál es tu nivel en cada habilidad?</h2>
+      <p class="ayuda">Responde con honestidad: cualquier nivel es bienvenido.</p>
+      <div class="et"><span class="n">17</span>¿Cuál es tu nivel de dominio en las habilidades seleccionadas?</div>
+      <dl class="leyenda"><div><dt>Básico</dt><dd>tengo conocimientos iniciales.</dd></div><div><dt>Intermedio</dt><dd>puedo realizar actividades con acompañamiento.</dd></div><div><dt>Avanzado</dt><dd>puedo realizar actividades de manera autónoma.</dd></div><div><dt>Especializado</dt><dd>cuento con formación o experiencia especializada.</dd></div><div><dt>Formador</dt><dd>tengo experiencia capacitando o enseñando a otras personas.</dd></div></dl>
+      <div id="nivelesCont"></div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Experiencia según el área de participación -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e7" data-titulo="Experiencia según el área de participación" data-frase="La experiencia suma, pero no es requisito 💛">
+      <span class="num-p">Experiencia según el área de participación</span>
+      <h2>Cuéntanos tu experiencia</h2>
+      <p class="ayuda">Solo verás las áreas que elegiste. Si aún no tienes experiencia, elige “Aún no”: no es un requisito para participar.</p>
+      <div class="bloque area" data-si="areas:Voluntariado y staff" hidden>
+        <h3 class="subtit"><span>01</span>Voluntariado y staff</h3>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has participado anteriormente en actividades de voluntariado?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="volPrevio" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes experiencia en la organización de eventos?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="volEventos" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has trabajado con comunidades o grupos de participantes?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="volComunidades" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et">Describe brevemente tu experiencia<span class="opc">Opcional</span></div>
+        <textarea class="in" data-k="volDesc" name="e_volDesc" rows="2" placeholder="Opcional"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="bloque area" data-si="areas:Facilitación científica" hidden>
+        <h3 class="subtit"><span>02</span>Facilitación científica</h3>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has impartido talleres, demostraciones o actividades científicas?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="facImpartido" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="facImpartido:Sí" hidden>
+        <div class="et">¿Qué tipo de actividades tienes experiencia facilitando?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="facTipos" data-multi role="group"><button type="button" class="chip" data-v="Talleres interactivos" aria-pressed="false">Talleres interactivos</button><button type="button" class="chip" data-v="Demostraciones y experimentos" aria-pressed="false">Demostraciones y experimentos</button><button type="button" class="chip" data-v="Juegos científicos" aria-pressed="false">Juegos científicos</button><button type="button" class="chip" data-v="Observación astronómica" aria-pressed="false">Observación astronómica</button><button type="button" class="chip" data-v="Actividades tecnológicas" aria-pressed="false">Actividades tecnológicas</button><button type="button" class="chip" data-v="Otras" aria-pressed="false">Otras</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="facTipos:Otras" hidden>
+        <div class="et">¿Qué otras actividades?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="facTiposOtra" name="e_facTiposOtra" placeholder="Escríbelas">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="facImpartido:Sí" hidden>
+        <div class="et">¿Con qué públicos tienes experiencia trabajando?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="facPublicos" data-multi role="group"><button type="button" class="chip" data-v="Infancias" aria-pressed="false">Infancias</button><button type="button" class="chip" data-v="Adolescentes" aria-pressed="false">Adolescentes</button><button type="button" class="chip" data-v="Juventudes" aria-pressed="false">Juventudes</button><button type="button" class="chip" data-v="Personas adultas" aria-pressed="false">Personas adultas</button><button type="button" class="chip" data-v="Personas adultas mayores" aria-pressed="false">Personas adultas mayores</button><button type="button" class="chip" data-v="Familias" aria-pressed="false">Familias</button><button type="button" class="chip" data-v="Docentes" aria-pressed="false">Docentes</button><button type="button" class="chip" data-v="Personas con discapacidad" aria-pressed="false">Personas con discapacidad</button><button type="button" class="chip" data-v="Público general" aria-pressed="false">Público general</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes alguna actividad propia que te gustaría implementar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="facPropia" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="No por ahora" aria-pressed="false">No por ahora</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="bloque" data-si="facPropia:Sí" hidden>
+      <div class="dos">
+      <div class="grupo" data-req="1">
+        <div class="et">Nombre tentativo de la actividad<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="facPropiaNombre" name="e_facPropiaNombre" placeholder="Ej. Cohetes de agua">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">Temática<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="facPropiaTema" name="e_facPropiaTema" placeholder="Ej. física, astronomía…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">Descripción breve<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="facPropiaDesc" name="e_facPropiaDesc" rows="2" placeholder="¿En qué consiste?"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">Público objetivo<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="facPropiaPublico" name="e_facPropiaPublico" placeholder="Ej. infancias de 6 a 12 años">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      </div>
+      <div class="bloque area" data-si="areas:Charlas y divulgación oral" hidden>
+        <h3 class="subtit"><span>03</span>Charlas y divulgación oral</h3>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has impartido anteriormente pláticas, conferencias o conversatorios?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="chaImpartido" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="chaImpartido:Sí" hidden>
+        <div class="et">¿Con qué públicos tienes experiencia?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="chaPublicos" data-multi role="group"><button type="button" class="chip" data-v="Infancias" aria-pressed="false">Infancias</button><button type="button" class="chip" data-v="Adolescentes" aria-pressed="false">Adolescentes</button><button type="button" class="chip" data-v="Juventudes" aria-pressed="false">Juventudes</button><button type="button" class="chip" data-v="Personas adultas" aria-pressed="false">Personas adultas</button><button type="button" class="chip" data-v="Personas adultas mayores" aria-pressed="false">Personas adultas mayores</button><button type="button" class="chip" data-v="Familias" aria-pressed="false">Familias</button><button type="button" class="chip" data-v="Docentes" aria-pressed="false">Docentes</button><button type="button" class="chip" data-v="Personas con discapacidad" aria-pressed="false">Personas con discapacidad</button><button type="button" class="chip" data-v="Público general" aria-pressed="false">Público general</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Sobre qué temas podrías ofrecer una charla de divulgación?<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="chaTemas" name="e_chaTemas" rows="2" placeholder="Ej. agujeros negros, microbiota, IA en la vida diaria…"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿En qué modalidad podrías participar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="chaModalidad" role="group"><button type="button" class="chip" data-v="Presencial" aria-pressed="false">Presencial</button><button type="button" class="chip" data-v="Virtual" aria-pressed="false">Virtual</button><button type="button" class="chip" data-v="Ambas" aria-pressed="false">Ambas</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="bloque area" data-si="areas:Comunicación, diseño y creatividad" hidden>
+        <h3 class="subtit"><span>04</span>Comunicación, diseño y creatividad</h3>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Qué tipo de contenidos o materiales te gustaría desarrollar?<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="comContenidos" name="e_comContenidos" rows="2" placeholder="Ej. infografías, reels, fotografía de eventos…"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes experiencia trabajando con proyectos científicos, educativos o sociales?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="comExp" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et">Comparte un portafolio o ejemplos de tu trabajo<span class="opc">Opcional</span></div>
+        <input class="in" type="url" data-k="comPortafolio" name="e_comPortafolio" placeholder="https://…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="bloque area" data-si="areas:Desarrollo científico, educativo y evaluación" hidden>
+        <h3 class="subtit"><span>05</span>Desarrollo científico, educativo y evaluación</h3>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes experiencia diseñando actividades o materiales educativos?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="desMateriales" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes experiencia revisando contenidos científicos?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="desRevision" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has participado en proyectos de investigación o evaluación de impacto?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="desInvestigacion" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿En qué tipo de proyectos te gustaría contribuir?<span class="req">Obligatorio</span></div>
+        <textarea class="in" data-k="desProyectos" name="e_desProyectos" rows="2" placeholder="Ej. evaluar el aprendizaje en las caravanas…"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <div class="bloque area" data-si="areas:Planeación, gestión y vinculación" hidden>
+        <h3 class="subtit"><span>06</span>Planeación, gestión y vinculación</h3>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Tienes experiencia coordinando equipos, organizaciones o proyectos?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="plaCoordina" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Has participado en la gestión de alianzas, financiamiento o vinculación institucional?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="plaAlianzas" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Aún no" aria-pressed="false">Aún no</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et">¿Te interesaría contribuir al desarrollo de una sede o comunidad local de Del Barrio al Universo?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="plaSede" role="group"><button type="button" class="chip" data-v="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-v="Tal vez más adelante" aria-pressed="false">Tal vez más adelante</button><button type="button" class="chip" data-v="No por ahora" aria-pressed="false">No por ahora</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et">Describe brevemente tu experiencia organizativa<span class="opc">Opcional</span></div>
+        <textarea class="in" data-k="plaDesc" name="e_plaDesc" rows="2" placeholder="Opcional"></textarea>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Aprendizaje y desarrollo -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e8" data-titulo="Aprendizaje y desarrollo" data-frase="Aquí también venimos a aprender juntas y juntos 📚">
+      <span class="num-p">Aprendizaje y desarrollo</span>
+      <h2>¿Qué te gustaría aprender?</h2>
+      <p class="ayuda">Formar parte del equipo también es una oportunidad para crecer.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">18</span>¿Qué conocimientos o habilidades te gustaría desarrollar al formar parte de Del Barrio al Universo?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="aprender" data-multi role="group"><button type="button" class="chip" data-v="Astronomía y manejo de telescopios" aria-pressed="false">Astronomía y manejo de telescopios</button><button type="button" class="chip" data-v="Tecnología y habilidades digitales" aria-pressed="false">Tecnología y habilidades digitales</button><button type="button" class="chip" data-v="Psicología, salud mental y bienestar" aria-pressed="false">Psicología, salud mental y bienestar</button><button type="button" class="chip" data-v="Ciencia experimental" aria-pressed="false">Ciencia experimental</button><button type="button" class="chip" data-v="Educación y divulgación científica" aria-pressed="false">Educación y divulgación científica</button><button type="button" class="chip" data-v="Comunicación, diseño y producción audiovisual" aria-pressed="false">Comunicación, diseño y producción audiovisual</button><button type="button" class="chip" data-v="Investigación y evaluación de impacto" aria-pressed="false">Investigación y evaluación de impacto</button><button type="button" class="chip" data-v="Planeación, gestión y vinculación" aria-pressed="false">Planeación, gestión y vinculación</button><button type="button" class="chip" data-v="Logística y operación" aria-pressed="false">Logística y operación</button><button type="button" class="chip" data-v="Aún no lo sé" data-solo aria-pressed="false">Aún no lo sé</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">18.1</span>¿Algo más que te gustaría aprender?<span class="opc">Opcional</span></div>
+        <input class="in" type="text" data-k="aprenderOtro" name="e_aprenderOtro" placeholder="Escríbelo aquí">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo">
+        <div class="et"><span class="n">19</span>¿En qué tipo de actividades formativas te gustaría participar?<span class="opc">Opcional</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="formativas" data-multi role="group"><button type="button" class="chip" data-v="Capacitación en divulgación científica" aria-pressed="false">Capacitación en divulgación científica</button><button type="button" class="chip" data-v="Formación para facilitación de talleres" aria-pressed="false">Formación para facilitación de talleres</button><button type="button" class="chip" data-v="Manejo de telescopios y observación astronómica" aria-pressed="false">Manejo de telescopios y observación astronómica</button><button type="button" class="chip" data-v="Tecnología, programación e inteligencia artificial" aria-pressed="false">Tecnología, programación e inteligencia artificial</button><button type="button" class="chip" data-v="Ciberseguridad y habilidades digitales" aria-pressed="false">Ciberseguridad y habilidades digitales</button><button type="button" class="chip" data-v="Comunicación y producción de contenidos" aria-pressed="false">Comunicación y producción de contenidos</button><button type="button" class="chip" data-v="Psicología, salud mental y bienestar" aria-pressed="false">Psicología, salud mental y bienestar</button><button type="button" class="chip" data-v="Educación, inclusión y accesibilidad" aria-pressed="false">Educación, inclusión y accesibilidad</button><button type="button" class="chip" data-v="Gestión y liderazgo de proyectos" aria-pressed="false">Gestión y liderazgo de proyectos</button><button type="button" class="chip" data-v="Investigación y evaluación de impacto" aria-pressed="false">Investigación y evaluación de impacto</button><button type="button" class="chip" data-v="Otras" aria-pressed="false">Otras</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="formativas:Otras" hidden>
+        <div class="et"><span class="n">19.1</span>¿Cuáles?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="formativasOtra" name="e_formativasOtra" placeholder="Escríbelas">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente etapa <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- Equipo · Disponibilidad y modalidad de colaboración -->
+    <section class="paso sec" data-tipo="seccion" data-ruta="E" data-seccion="e9" data-titulo="Disponibilidad y modalidad de colaboración" data-frase="¡Última etapa! Ya casi despegamos 🛰️">
+      <span class="num-p">Disponibilidad y modalidad de colaboración</span>
+      <h2>¿Cuándo y cómo puedes participar?</h2>
+      <p class="ayuda">Esto es un registro permanente: te tomaremos en cuenta para futuras actividades según tu disponibilidad.</p>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">20</span>¿En qué sede o región te gustaría colaborar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="sede" role="group"><button type="button" class="chip" data-v="Ciudad de México y zona metropolitana" aria-pressed="false">Ciudad de México y zona metropolitana</button><button type="button" class="chip" data-v="Yucatán" aria-pressed="false">Yucatán</button><button type="button" class="chip" data-v="Otra ciudad o región de México" aria-pressed="false">Otra ciudad o región de México</button><button type="button" class="chip" data-v="Desde otro país" aria-pressed="false">Desde otro país</button><button type="button" class="chip" data-v="De manera remota, sin una sede específica" aria-pressed="false">De manera remota, sin una sede específica</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="sede:Otra ciudad o región de México" hidden>
+        <div class="et"><span class="n">20.1</span>¿En qué ciudad o región?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="sedeCiudad" name="e_sedeCiudad" placeholder="Ej. Oaxaca, Bajío…">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="sede:Desde otro país" hidden>
+        <div class="et"><span class="n">20.1</span>¿Desde qué país y ciudad?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="sedePais" name="e_sedePais" placeholder="Ej. Bogotá, Colombia">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">21</span>¿En qué modalidad te gustaría participar?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="modalidad" role="group"><button type="button" class="chip" data-v="Presencial" aria-pressed="false">Presencial</button><button type="button" class="chip" data-v="Virtual" aria-pressed="false">Virtual</button><button type="button" class="chip" data-v="Híbrida" aria-pressed="false">Híbrida</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">22</span>¿Qué tipo de participación te interesa?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="tipoParticipacion" data-multi role="group"><button type="button" class="chip" data-v="Participar ocasionalmente en eventos y caravanas" aria-pressed="false">Participar ocasionalmente en eventos y caravanas</button><button type="button" class="chip" data-v="Colaborar en proyectos específicos" aria-pressed="false">Colaborar en proyectos específicos</button><button type="button" class="chip" data-v="Integrarme a un equipo de trabajo permanente" aria-pressed="false">Integrarme a un equipo de trabajo permanente</button><button type="button" class="chip" data-v="Coordinar actividades o proyectos" aria-pressed="false">Coordinar actividades o proyectos</button><button type="button" class="chip" data-v="Impulsar una comunidad o futura sede en mi región" aria-pressed="false">Impulsar una comunidad o futura sede en mi región</button><button type="button" class="chip" data-v="Todavía estoy explorando opciones" data-solo aria-pressed="false">Todavía estoy explorando opciones</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">23</span>¿Cuánto tiempo podrías dedicar aproximadamente?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="tiempo" role="group"><button type="button" class="chip" data-v="Algunas horas al mes" aria-pressed="false">Algunas horas al mes</button><button type="button" class="chip" data-v="1 a 3 horas semanales" aria-pressed="false">1 a 3 horas semanales</button><button type="button" class="chip" data-v="4 a 6 horas semanales" aria-pressed="false">4 a 6 horas semanales</button><button type="button" class="chip" data-v="7 a 10 horas semanales" aria-pressed="false">7 a 10 horas semanales</button><button type="button" class="chip" data-v="Más de 10 horas semanales" aria-pressed="false">Más de 10 horas semanales</button><button type="button" class="chip" data-v="Depende de la actividad" aria-pressed="false">Depende de la actividad</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">24</span>¿Qué días tienes mayor disponibilidad?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="dias" data-multi role="group"><button type="button" class="chip" data-v="Lunes" aria-pressed="false">Lunes</button><button type="button" class="chip" data-v="Martes" aria-pressed="false">Martes</button><button type="button" class="chip" data-v="Miércoles" aria-pressed="false">Miércoles</button><button type="button" class="chip" data-v="Jueves" aria-pressed="false">Jueves</button><button type="button" class="chip" data-v="Viernes" aria-pressed="false">Viernes</button><button type="button" class="chip" data-v="Sábado" aria-pressed="false">Sábado</button><button type="button" class="chip" data-v="Domingo" aria-pressed="false">Domingo</button><button type="button" class="chip" data-v="Disponibilidad variable" data-solo aria-pressed="false">Disponibilidad variable</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">25</span>¿En qué horarios tienes mayor disponibilidad?<span class="req">Obligatorio</span></div><p class="ayuda-c">Puedes elegir varias opciones.</p>
+        <div class="chips" data-k="horarios" data-multi role="group"><button type="button" class="chip" data-v="Mañanas" aria-pressed="false">Mañanas</button><button type="button" class="chip" data-v="Tardes" aria-pressed="false">Tardes</button><button type="button" class="chip" data-v="Noches" aria-pressed="false">Noches</button><button type="button" class="chip" data-v="Horario flexible" data-solo aria-pressed="false">Horario flexible</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1">
+        <div class="et"><span class="n">26</span>¿Cómo conociste Del Barrio al Universo?<span class="req">Obligatorio</span></div>
+        <div class="chips" data-k="conociste" role="group"><button type="button" class="chip" data-v="Instagram" aria-pressed="false">Instagram</button><button type="button" class="chip" data-v="Facebook" aria-pressed="false">Facebook</button><button type="button" class="chip" data-v="Sitio web" aria-pressed="false">Sitio web</button><button type="button" class="chip" data-v="Recomendación de otra persona" aria-pressed="false">Recomendación de otra persona</button><button type="button" class="chip" data-v="Participé en alguna de sus actividades" aria-pressed="false">Participé en alguna de sus actividades</button><button type="button" class="chip" data-v="Escuela o universidad" aria-pressed="false">Escuela o universidad</button><button type="button" class="chip" data-v="Organización aliada" aria-pressed="false">Organización aliada</button><button type="button" class="chip" data-v="Otra" aria-pressed="false">Otra</button></div>
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <div class="grupo" data-req="1" data-si="conociste:Otra" hidden>
+        <div class="et"><span class="n">26.1</span>¿Cómo?<span class="req">Obligatorio</span></div>
+        <input class="in" type="text" data-k="conocisteOtra" name="e_conocisteOtra" placeholder="Cuéntanos">
+        <small class="falta-msg">Este campo es obligatorio.</small>
+      </div>
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Revisar mi registro <span class="arrow">→</span></button><span class="tip">Tus respuestas se guardan si regresas a una etapa anterior</span></div>
+    </section>
+
+    <!-- 2 · Nombre -->
+    <section class="paso" data-ruta="G" data-tipo="texto" data-campo="nombre" data-frase="¡Mucho gusto! ¿Cómo te llamas?" data-req="1">
+      <span class="num-p">2 →</span>
+      <h2>¿Cómo te llamas?</h2>
+      <input class="campo" name="nombre" autocomplete="name" placeholder="Escribe tu nombre aquí">
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente <span class="arrow">→</span></button><span class="tip">o presiona <b>Enter ↵</b></span></div>
+    </section>
+
+    <!-- 3 · Organización -->
+    <section class="paso" data-ruta="G" data-tipo="texto" data-campo="organizacion" data-frase="Si nos escribe una escuela o colectivo, ¡mejor!">
+      <span class="num-p">3 →</span>
+      <h2>¿Desde qué escuela, colectivo, comunidad o institución nos escribes?</h2>
+      <p class="ayuda">Opcional. Si es a título personal, puedes dejarlo en blanco.</p>
+      <input class="campo" name="organizacion" autocomplete="organization" placeholder="Ej. Primaria Benito Juárez, colectivo vecinal…">
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente <span class="arrow">→</span></button><span class="tip">o presiona <b>Enter ↵</b></span></div>
+    </section>
+
+    <!-- 4 · Contacto -->
+    <section class="paso" data-ruta="G" data-tipo="contacto" data-frase="Prometido: solo te escribimos para responderte." data-campo="correo" data-req="1">
+      <span class="num-p">4 →</span>
+      <h2>¿Cómo te contactamos?</h2>
+      <input class="campo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+      <input class="campo" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="WhatsApp a 10 dígitos (opcional)">
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente <span class="arrow">→</span></button><span class="tip">o presiona <b>Enter ↵</b></span></div>
+    </section>
+
+    <!-- 5 · Ubicación -->
+    <section class="paso" data-ruta="G" data-tipo="ubicacion" data-campo="ubicacion" data-req="1">
+      <span class="num-p">5 →</span>
+      <h2>¿Dónde estás?</h2>
+      <p class="ayuda">Nos ayuda a planear la ruta de la caravana.</p>
+      <select class="campo" name="estado" aria-label="Estado" required><option value="" selected disabled>Elige tu estado</option><option>Ciudad de México</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select>
+      <input class="campo" name="ciudad" autocomplete="address-level2" placeholder="Ciudad, municipio o alcaldía" aria-label="Ciudad, municipio o alcaldía">
+      <input class="campo" name="colonia" placeholder="Colonia o comunidad (opcional)" aria-label="Colonia o comunidad">
+      <p class="error"></p>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Siguiente <span class="arrow">→</span></button><span class="tip">o presiona <b>Enter ↵</b></span></div>
+    </section>
+
+    <!-- 6 · Mensaje -->
+    <section class="paso" data-ruta="G" data-tipo="largo" data-frase="Cuéntanos todo, nos encantan los detalles." data-campo="mensaje">
+      <span class="num-p">6 →</span>
+      <h2>Cuéntanos un poco más</h2>
+      <p class="ayuda">Fechas posibles, número de personas, edades, temas que te interesan… Opcional.</p>
+      <textarea class="campo" name="mensaje" placeholder="Escribe tu mensaje"></textarea>
+      <div class="acciones"><button type="button" class="btn btn-ambar btn-sig">Revisar <span class="arrow">→</span></button><span class="tip"><b>Shift + Enter</b> para nueva línea</span></div>
+    </section>
+
+    <!-- 7 · Revisión -->
+    <section class="paso" data-tipo="revision" data-frase="¡Casi listo! Revisa que todo esté bien.">
+      <span class="num-p">Casi listo</span>
+      <h2 id="tituloRev">Revisa tu solicitud</h2>
+      <div class="resumen" id="resumen"></div>
+      <p class="nota-viab" id="notaViab" hidden>Enviar este formulario no garantiza la realización de la actividad. Las solicitudes están sujetas a disponibilidad, recursos y viabilidad.</p>
+      <label class="privacidad" id="privacidadBox"><input type="checkbox" name="privacidad" id="privacidad"> <span>He leído y acepto el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>. <span class="req">Obligatorio</span></span></label>
+      <label class="privacidad" id="convocatoriasBox" hidden><input type="checkbox" name="convocatorias" id="convocatorias"> <span>Quiero recibir futuras convocatorias y oportunidades de participación de Del Barrio al Universo. <span class="opc">Opcional</span></span></label>
+      <p class="error" id="errorEnvio"></p>
+      <div class="acciones"><button type="submit" class="btn btn-ambar" id="enviar">Enviar solicitud <span class="arrow">→</span></button><span class="tip">Puedes usar “Editar” para corregir cualquier etapa</span></div>
+    </section>
+
+    <!-- 8 · Final -->
+    <section class="paso final" data-tipo="final" data-frase="¡Gracias! Nos vemos en la próxima caravana.">
+      <svg class="icono-ok" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#01BEC7" stroke-width="5"/><path d="M30 52l13 13 27-29" fill="none" stroke="#FDA504" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="finalTitulo">¡Gracias! Recibimos tu solicitud</h2>
+      <p class="ayuda" id="finalTexto" style="font-size:18px;max-width:560px;margin:12px auto 0">Te escribiremos pronto. Revisa tu correo: te enviamos una confirmación.</p>
+      <div id="finalAviso"></div>
+      <div class="acciones" style="justify-content:center"><a class="btn btn-ambar" href="index.html">Volver al inicio</a><a class="btn btn-linea" href="https://instagram.com/delbarrioaluniverso" target="_blank" rel="noopener">Síguenos en Instagram</a></div>
+    </section>
+  </form>
+</main>
+<div class="tina-guia" aria-live="polite"><div class="globo-guia" id="globoGuia"></div><div id="tinaGuia"></div></div>
+<div class="nav-pasos"><button type="button" id="atras" aria-label="Pregunta anterior">↑</button><button type="button" id="adelante" aria-label="Siguiente pregunta">↓</button></div>
+<div id="pie"></div>
+
+<script>
+{
+  /* Dirección del Google Apps Script que guarda la solicitud en Google Sheets.
+     Se llena al publicar el sitio; mientras esté vacía, el formulario funciona en modo vista previa y NO envía nada. */
+  const ENDPOINT = window.DBU_ENDPOINT || '';
+  const SEP = ' · ';
+
+  const form = document.getElementById('form');
+  const todos = [...form.querySelectorAll('.paso')];
+  const barra = document.getElementById('barra');
+  const datos = {};
+  const esCaravana = () => datos.interes === 'Llevar una caravana a mi comunidad';
+  const esDonante = () => datos.interes === 'Donar, patrocinar o hacer una alianza';
+  const esEquipo = () => datos.interes === 'Unirme al equipo';
+  const ruta = () => esCaravana() ? 'A' : esDonante() ? 'D' : esEquipo() ? 'E' : 'G';
+  /* Una pregunta está oculta si ella o algún bloque que la contiene está oculto */
+  const oculto = g => !!g.closest('[hidden]');
+  /* Pasos que aplican según lo que eligió la persona. Las etapas sin preguntas visibles se saltan */
+  const activos = () => todos.filter(p => (!p.dataset.ruta || p.dataset.ruta === ruta())
+    && !(p.dataset.ruta === 'E' && ![...p.querySelectorAll('.grupo')].some(g => !oculto(g))));
+  let lista = activos(), i = 0;
+
+  const globo = document.getElementById('globoGuia');
+  document.getElementById('tinaGuia').innerHTML = window.DBU_MASCOTA ? DBU_MASCOTA({ oscuro: true }) : '';
+  /* Tina flota a la derecha en pantallas grandes; en las demás se coloca arriba del formulario */
+  const guia = document.querySelector('.tina-guia'), angosta = matchMedia('(max-width:1240px)');
+  const colocaTina = () => angosta.matches ? form.prepend(guia) : document.body.append(guia);
+  angosta.addEventListener('change', colocaTina); colocaTina();
+  const habla = t => { globo.classList.add('cambia'); setTimeout(() => { globo.textContent = t || ''; globo.classList.remove('cambia'); }, 250); };
+
+  const ir = n => {
+    lista = activos();
+    if (n < 0 || n >= lista.length || n === i && lista[i].classList.contains('activo')) return;
+    const viejo = form.querySelector('.paso.activo');
+    if (viejo) { viejo.classList.remove('activo'); viejo.classList.add('sale'); setTimeout(() => viejo.classList.remove('sale'), 300); }
+    i = n;
+    const p = lista[i];
+    setTimeout(() => {
+      p.classList.add('activo');
+      const f = p.querySelector('.campo, .in, .chip');
+      if (f && p.dataset.tipo !== 'seccion') f.focus({ preventScroll: true });
+      if (p.dataset.tipo === 'revision') pintaResumen();
+    }, viejo ? 280 : 0);
+    barra.style.width = (i / (lista.length - 1) * 100) + '%';
+    if (p.classList.contains('sec')) progreso(p);
+    document.getElementById('atras').disabled = i === 0 || i === lista.length - 1;
+    document.getElementById('adelante').disabled = i >= lista.length - 2;
+    scrollTo({ top: 0, behavior: 'smooth' });
+    habla(p.dataset.frase);
+  };
+
+  /* Indicador “Etapa X de N”: cuenta solo las etapas que aplican a esta persona */
+  const progreso = p => {
+    /* Una etapa que depende de una respuesta aún no dada se cuenta como probable, para que el total no salte */
+    const DEPENDE = { e6: 'e5', e7: 'e3' };
+    const etapas = todos.filter(x => x.classList.contains('sec') && x.dataset.ruta === ruta()
+      && (lista.includes(x) || (DEPENDE[x.dataset.seccion] && !visitadas.has(DEPENDE[x.dataset.seccion])))), n = etapas.indexOf(p);
+    let barraP = p.querySelector('.progreso');
+    if (!barraP) { barraP = document.createElement('div'); barraP.className = 'progreso'; barraP.setAttribute('aria-hidden', 'true'); p.querySelector('.num-p').before(barraP); }
+    barraP.innerHTML = etapas.map((_, k) => `<i class="${k < n ? 'ya' : k === n ? 'hoy' : ''}"></i>`).join('');
+    p.querySelector('.num-p').textContent = `Etapa ${n + 1} de ${etapas.length} · ${p.dataset.titulo}`;
+  };
+
+  /* ---------- Secciones con varios campos ---------- */
+  const visitadas = new Set();
+  const valoresDe = (paso, k) => {
+    /* Si la pregunta vive en otra etapa de la misma ruta, se busca ahí */
+    if (!paso.querySelector(`[data-k="${k}"]`)) paso = todos.find(x => x.dataset.ruta === paso.dataset.ruta && x.querySelector(`[data-k="${k}"]`)) || paso;
+    const ch = paso.querySelector(`.chips[data-k="${k}"]`);
+    if (ch) return [...ch.querySelectorAll('.chip[aria-pressed="true"]')].map(c => c.dataset.v);
+    const el = paso.querySelector(`[data-k="${k}"]`);
+    return el && el.value ? [el.value] : [];
+  };
+  /* Muestra u oculta preguntas condicionales (data-si = mostrar si; data-sino = mostrar si hay respuesta y no es esa) */
+  const condiciones = () => {
+    form.querySelectorAll('[data-si], [data-sino]').forEach(g => {
+      const cond = g.dataset.si || g.dataset.sino, dp = cond.indexOf(':');
+      const k = cond.slice(0, dp), v = cond.slice(dp + 1);
+      const vals = valoresDe(g.closest('.paso'), k);
+      const opciones = v.split('|');
+      const ver = g.dataset.si ? opciones.some(o => vals.includes(o)) : vals.length > 0 && !opciones.some(o => vals.includes(o));
+      if (ver && g.hidden) { g.hidden = false; g.classList.remove('aparece'); void g.offsetWidth; g.classList.add('aparece'); }
+      if (!ver) { g.hidden = true; g.classList.remove('falta'); }
+    });
+    dinamicos();
+  };
+  /* Un solo escucha para todas las opciones, incluidas las que se crean al vuelo */
+  form.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    const ch = c.closest('.chips');
+    const multi = ch.hasAttribute('data-multi'), on = c.getAttribute('aria-pressed') !== 'true';
+    ch.querySelectorAll('.chip').forEach(o => {
+      if (o === c) return;
+      if (!multi || (on && (c.hasAttribute('data-solo') || o.hasAttribute('data-solo')))) o.setAttribute('aria-pressed', 'false');
+    });
+    c.setAttribute('aria-pressed', multi ? String(on) : 'true');
+    ch.closest('.grupo').classList.remove('falta');
+    const fila = c.closest('.nivel-fila'); if (fila) nivelesElegidos[fila.dataset.hab] = c.dataset.v;
+    condiciones();
+  });
+  /* ---------- Preguntas que se arman según respuestas anteriores (ruta equipo) ---------- */
+  const EXPLORAR = 'Me gustaría explorar diferentes formas de participar';
+  const nivelesElegidos = {};
+  const NIVELES = ['Básico', 'Intermedio', 'Avanzado', 'Especializado', 'Formador'];
+  const pasoE = id => form.querySelector(`.paso[data-seccion="${id}"]`);
+  const habilidadesElegidas = () => {
+    const p = pasoE('e5'); if (!p) return [];
+    return [...p.querySelectorAll('.chips[data-k^="hab_"]')].filter(ch => !oculto(ch))
+      .flatMap(ch => [...ch.querySelectorAll('.chip[aria-pressed="true"]')].map(c => ({ c: ch.dataset.c, h: c.dataset.v })));
+  };
+  const chipHTML = (v, on) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = v; b.textContent = v; b.setAttribute('aria-pressed', String(!!on)); return b; };
+  let firmaNiv = '', firmaPrim = '';
+  const dinamicos = () => {
+    /* Contadores de las categorías desplegables */
+    form.querySelectorAll('details.cat').forEach(d => {
+      const n = d.querySelectorAll('.chip[aria-pressed="true"]').length, b = d.querySelector('.cuenta');
+      b.hidden = !n; b.textContent = n === 1 ? '1 elegida' : `${n} elegidas`;
+    });
+    /* P14: primera opción solo entre las áreas elegidas */
+    const gp = document.getElementById('grupoPrimera');
+    if (gp) {
+      const areas = valoresDe(pasoE('e3'), 'areas').filter(a => a !== EXPLORAR);
+      const ch = gp.querySelector('.chips'), firma = areas.join('|');
+      if (firma !== firmaPrim) {
+        firmaPrim = firma;
+        const antes = valoresDe(pasoE('e3'), 'primera')[0];
+        ch.textContent = '';
+        areas.forEach(a => ch.append(chipHTML(a, a === antes)));
+      }
+      gp.hidden = areas.length < 2;
+    }
+    /* P17: una fila por habilidad elegida, conservando el nivel ya respondido */
+    const cont = document.getElementById('nivelesCont');
+    if (cont) {
+      const hs = habilidadesElegidas(), firma = hs.map(x => x.c + '|' + x.h).join('§');
+      if (firma !== firmaNiv) {
+        firmaNiv = firma;
+        cont.textContent = '';
+        hs.forEach((x, n) => {
+          const id = x.c + '|' + x.h;
+          const g = document.createElement('div'); g.className = 'grupo nivel-fila'; g.dataset.req = '1'; g.dataset.hab = id;
+          const et = document.createElement('div'); et.className = 'et';
+          et.innerHTML = '<span class="t-cat"></span><span class="nom"></span><span class="req">Obligatorio</span>';
+          et.querySelector('.t-cat').textContent = x.c; et.querySelector('.nom').textContent = x.h;
+          const ch = document.createElement('div'); ch.className = 'chips'; ch.dataset.k = 'niv' + n; ch.setAttribute('role', 'group');
+          ch.setAttribute('aria-label', 'Nivel en ' + x.h);
+          NIVELES.forEach(v => ch.append(chipHTML(v, nivelesElegidos[id] === v)));
+          const m = document.createElement('small'); m.className = 'falta-msg'; m.textContent = 'Elige tu nivel.';
+          g.append(et, ch, m); cont.append(g);
+        });
+      }
+    }
+  };
+  form.querySelectorAll('.in').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { el.closest('.grupo').classList.remove('falta'); condiciones(); }));
+  condiciones();
+
+  const correoOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const telOk = v => { const d = v.replace(/\D/g, ''); return v.trim().startsWith('+') ? d.length >= 8 && d.length <= 15 : d.length === 10; };
+  const validaSeccion = p => {
+    let primero = null;
+    p.querySelectorAll('.grupo').forEach(g => {
+      g.classList.remove('falta');
+      if (oculto(g)) return;
+      const el = g.querySelector('.in'), ch = g.querySelector('.chips');
+      const v = ch ? valoresDe(p, ch.dataset.k) : (el.value || '').trim();
+      let mal = g.dataset.req && !v.length;
+      const msg = g.querySelector('.falta-msg'); msg.textContent = 'Este campo es obligatorio.';
+      if (!mal && el && ['correo', 'tutorCorreo'].includes(el.dataset.k) && !correoOk(v)) { mal = true; msg.textContent = 'Revisa tu correo, parece incompleto.'; }
+      if (!mal && el && ['whatsapp', 'tutorTel'].includes(el.dataset.k) && v && !telOk(v)) { mal = true; msg.textContent = 'Escribe 10 dígitos, o la lada internacional con + si es de otro país.'; }
+      if (mal) { g.classList.add('falta'); primero = primero || g; }
+    });
+    const err = p.querySelector('.error');
+    if (primero) {
+      err.textContent = 'Completa los campos marcados para continuar.';
+      primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const f = primero.querySelector('.in, .chip'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 300);
+      return false;
+    }
+    err.textContent = '';
+    /* Guarda lo visible y borra lo que quedó oculto */
+    p.querySelectorAll('.grupo').forEach(g => {
+      const el = g.querySelector('.in'), ch = g.querySelector('.chips'), k = ch ? ch.dataset.k : el.dataset.k;
+      if (g.classList.contains('nivel-fila')) return;
+      if (oculto(g)) { delete datos[k]; return; }
+      const v = ch ? valoresDe(p, k).join(SEP) : el.value.trim();
+      if (v) datos[k] = v; else delete datos[k];
+    });
+    visitadas.add(p.dataset.seccion);
+    if (p.dataset.seccion === 'e6') guardaNiveles();
+    return true;
+  };
+  const guardaNiveles = () => {
+    const hs = habilidadesElegidas();
+    datos.nivelesTxt = hs.map(x => `${x.h}: ${nivelesElegidos[x.c + '|' + x.h]}`).join(SEP);
+    if (!hs.length) delete datos.nivelesTxt;
+  };
+
+  /* ---------- Pasos de una sola pregunta (otras rutas) ---------- */
+  const valida = () => {
+    const p = lista[i], err = p.querySelector('.error');
+    const t = p.dataset.tipo;
+    if (t === 'seccion') return validaSeccion(p);
+    if (err) err.textContent = '';
+    if (t === 'opcion' && !datos.interes) { err.textContent = 'Elige una opción para continuar.'; return false; }
+    if (t === 'texto' || t === 'largo') {
+      const v = p.querySelector('.campo').value.trim();
+      if (p.dataset.req && !v) { err.textContent = 'Este dato es necesario para responderte.'; return false; }
+      datos[p.dataset.campo] = v;
+    }
+    if (t === 'contacto') {
+      const c = form.correo.value.trim(), w = form.whatsapp.value.replace(/\D/g, '');
+      if (!correoOk(c)) { err.textContent = 'Revisa tu correo, parece incompleto.'; return false; }
+      if (w && w.length < 10) { err.textContent = 'El WhatsApp debe tener 10 dígitos.'; return false; }
+      datos.correo = c; datos.whatsapp = w;
+    }
+    if (t === 'ubicacion') {
+      const es = form.estado.value, ci = form.ciudad.value.trim(), co = form.colonia.value.trim();
+      if (!es || !ci) { err.textContent = 'Necesitamos tu ciudad y estado para responderte.'; (es ? form.ciudad : form.estado).focus(); return false; }
+      datos.ubicacion = [co, ci, es].filter(Boolean).join(', ');
+    }
+    return true;
+  };
+  const siguiente = () => { if (valida()) ir(i + 1); };
+
+  /* Al cambiar de interés se empieza limpio, para no mezclar respuestas de dos rutas */
+  /* Programa de interés cuando se llega desde la página de un programa (?programa=dbf). Lista cerrada. */
+  const PROGRAMA_INTERES = { dbf: 'Del Barrio al Futuro', dcae: 'De Células a las Estrellas', deu: 'De Ellas al Universo' }[
+    (new URLSearchParams(location.search).get('programa') || '').trim().toLowerCase()] || '';
+  const eligeInteres = b => {
+    form.querySelectorAll('.op').forEach(o => o.classList.remove('sel'));
+    b.classList.add('sel');
+    if (datos.interes !== b.dataset.v) Object.keys(datos).forEach(k => delete datos[k]);
+    datos.interes = b.dataset.v;
+    const r = ruta();
+    document.getElementById('enviar').firstChild.textContent = TEXTO_BOTON[r];
+    document.getElementById('notaViab').textContent = {
+      A: 'Enviar este formulario no garantiza la realización de la actividad. Las solicitudes están sujetas a disponibilidad, recursos y viabilidad.',
+      D: 'Este formulario solo registra tu intención de apoyo o colaboración: no realiza cobros ni solicita datos bancarios. Nos pondremos en contacto para conversar los detalles.',
+      E: 'Completar este formulario no implica una incorporación automática ni la asignación inmediata de responsabilidades. Revisaremos tu perfil y te contactaremos cuando haya una oportunidad acorde a tus intereses y disponibilidad.'
+    }[r] || '';
+    document.getElementById('notaViab').hidden = r === 'G';
+    document.getElementById('convocatoriasBox').hidden = r !== 'E';
+    document.getElementById('tituloRev').textContent = { D: 'Revisa tu propuesta', E: 'Revisa tu registro' }[r] || 'Revisa tu solicitud';
+  };
+  const TEXTO_BOTON = { A: 'Enviar solicitud ', D: 'Quiero contribuir ', E: 'Quiero formar parte del equipo ', G: 'Enviar solicitud ' };
+  form.querySelectorAll('.btn-sig').forEach(b => b.addEventListener('click', siguiente));
+  form.querySelectorAll('.op').forEach(b => b.addEventListener('click', () => {
+    form.querySelectorAll('.op').forEach(o => o.classList.remove('sel'));
+    eligeInteres(b);
+    setTimeout(siguiente, 350);
+  }));
+  document.getElementById('atras').addEventListener('click', () => ir(i - 1));
+  /* En celular no hay flechas: cada paso lleva su propio “Anterior” arriba */
+  todos.forEach(p => {
+    if (['opcion', 'final'].includes(p.dataset.tipo)) return;
+    const v = document.createElement('button');
+    v.type = 'button'; v.className = 'volver'; v.textContent = '← Anterior';
+    v.addEventListener('click', () => ir(i - 1));
+    p.prepend(v);
+  });
+  document.getElementById('adelante').addEventListener('click', siguiente);
+
+  document.addEventListener('keydown', e => {
+    const t = lista[i].dataset.tipo;
+    if (t === 'opcion' && /^[a-cA-C]$/.test(e.key) && !e.metaKey && !e.ctrlKey) {
+      const op = form.querySelectorAll('.op')['abc'.indexOf(e.key.toLowerCase())]; if (op) op.click();
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !['revision', 'final', 'seccion'].includes(t)) {
+      if (e.target.tagName === 'A') return;
+      e.preventDefault(); siguiente();
+    }
+  });
+
+  /* ---------- Revisión ---------- */
+  const fila = (dl, l, v) => {
+    if (!v) return;
+    const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = l; dd.textContent = v; d.append(dt, dd); dl.append(d);
+  };
+  const SECCIONES = [
+    [1, [['Nombre', 'nombre'], ['Correo', 'correo'], ['Teléfono / WhatsApp', 'whatsapp'], ['Nos contacta desde', 'desde'], ['¿Cuál?', 'desdeOtro'], ['Institución u organización', 'institucion'], ['Cargo', 'cargo']]],
+    [2, [['País', 'pais'], ['Estado', 'estado'], ['Estado / región', 'estadoExt'], ['Municipio o alcaldía', 'municipio'], ['Colonia o localidad', 'colonia'], ['Público', 'publico'], ['Personas', 'personas']]],
+    [3, [['Actividades', 'actividades'], ['Otra actividad', 'actividadOtra'], ['Temáticas', 'temas'], ['Otras temáticas', 'temaOtro']]],
+    [4, [['Fecha', 'fecha'], ['Espacios y recursos', 'recursos'], ['Presupuesto', 'presupuesto'], ['Accesibilidad', 'accesibilidad'], ['Mensaje', 'mensaje']]]
+  ];
+  const SECCIONES_D = [
+    ['d1', [['Nombre', 'nombre'], ['Correo', 'correo'], ['Teléfono / WhatsApp', 'whatsapp'], ['Apoya desde', 'desde'], ['¿Cuál?', 'desdeOtro'], ['Organización o institución', 'institucion'], ['Cargo', 'cargo'], ['País', 'pais'], ['Estado', 'estado'], ['Estado / región', 'estadoExt'], ['Ciudad', 'ciudad']]],
+    ['d2', [['Formas de apoyo', 'formas'], ['Tipo de aportación', 'aportacionTipo'], ['Monto aproximado', 'aportacionMonto'], ['Recursos que aporta', 'recursosQue'], ['Cantidad o descripción', 'recursosCantidad'], ['Ciudad de los recursos', 'recursosCiudad'], ['Modalidad', 'recursosModalidad'], ['Tipo de colaboración', 'colaboracionTipo'], ['Actividad o proyecto de interés', 'colaboracionInteres'], ['Sitio web o redes', 'web'], ['Otra forma de apoyo', 'formaOtra']]],
+    ['d3', [['Causas', 'causas'], ['Región', 'region'], ['¿Qué región?', 'regionOtra'], ['Mensaje', 'mensaje']]]
+  ];
+  const SECCIONES_E = [
+    ['e1', [['Nombre', 'nombre'], ['Correo', 'correo'], ['Teléfono / WhatsApp', 'whatsapp'], ['Edad', 'edad'], ['Madre, padre o tutor', 'tutorNombre'], ['Parentesco', 'tutorParentesco'], ['Correo de la persona tutora', 'tutorCorreo'], ['Teléfono de la persona tutora', 'tutorTel'], ['Confirmación', 'tutorEnterado'], ['País', 'pais'], ['Estado', 'estado'], ['Estado / región', 'estadoExt'], ['Municipio o ciudad', 'municipio']]],
+    ['e2', [['Ocupación', 'ocupacion'], ['Otra ocupación', 'ocupacionOtra'], ['Estudios', 'estudios'], ['Otro nivel', 'estudiosOtro'], ['Formación', 'formacion'], ['Institución u organización', 'institucion'], ['Perfil profesional', 'perfilWeb']]],
+    ['e3', [['Áreas', 'areas'], ['Primera opción', 'primera']]],
+    ['e4', [['Conocimientos', 'conocimientos'], ['Otra área', 'conocimientoOtra']]],
+    ['e5', [['Categorías', 'catHab'], ['Astronomía y telescopios', 'hab_astro'], ['Modelos de telescopio', 'telModelos'], ['Telescopio propio', 'telPropio'], ['Coordina observaciones', 'telCoordina'], ['Formación en observación solar', 'solarFormacion'], ['Tecnología', 'hab_tec'], ['Herramientas tecnológicas', 'tecHerramientas'], ['Proyecto tecnológico', 'tecProyecto'], ['Sobre el proyecto', 'tecProyectoDesc'], ['GitHub o portafolio', 'tecLink'], ['Salud y bienestar', 'hab_salud'], ['Públicos (salud)', 'saludPublicos'], ['Formación (salud)', 'saludFormacion'], ['Detalle de formación', 'saludFormacionDesc'], ['Temáticas de salud', 'saludTemas'], ['Ciencia experimental', 'hab_exp'], ['Educación y divulgación', 'hab_edu'], ['Comunicación y audiovisual', 'hab_com'], ['Programas que usa', 'comHerramientas'], ['Investigación y evaluación', 'hab_inv'], ['Planeación y gestión', 'hab_plan'], ['Logística y operación', 'hab_log'], ['Otras habilidades', 'habOtras']]],
+    ['e6', [['Niveles', 'nivelesTxt']]],
+    ['e7', [['Voluntariado previo', 'volPrevio'], ['Organización de eventos', 'volEventos'], ['Trabajo con comunidades', 'volComunidades'], ['Experiencia (voluntariado)', 'volDesc'], ['Ha facilitado actividades', 'facImpartido'], ['Tipos de actividades', 'facTipos'], ['Otras actividades', 'facTiposOtra'], ['Públicos (facilitación)', 'facPublicos'], ['Actividad propia', 'facPropia'], ['Nombre de la actividad', 'facPropiaNombre'], ['Temática', 'facPropiaTema'], ['Descripción', 'facPropiaDesc'], ['Público objetivo', 'facPropiaPublico'], ['Ha dado charlas', 'chaImpartido'], ['Públicos (charlas)', 'chaPublicos'], ['Temas de charla', 'chaTemas'], ['Modalidad de charla', 'chaModalidad'], ['Contenidos que desarrollaría', 'comContenidos'], ['Experiencia en proyectos sociales', 'comExp'], ['Portafolio', 'comPortafolio'], ['Diseña materiales educativos', 'desMateriales'], ['Revisa contenidos científicos', 'desRevision'], ['Investigación o evaluación', 'desInvestigacion'], ['Proyectos de interés', 'desProyectos'], ['Coordina equipos', 'plaCoordina'], ['Alianzas o financiamiento', 'plaAlianzas'], ['Sede o comunidad local', 'plaSede'], ['Experiencia organizativa', 'plaDesc']]],
+    ['e8', [['Quiere desarrollar', 'aprender'], ['Algo más', 'aprenderOtro'], ['Actividades formativas', 'formativas'], ['Otras formativas', 'formativasOtra']]],
+    ['e9', [['Sede o región', 'sede'], ['Ciudad o región', 'sedeCiudad'], ['País y ciudad', 'sedePais'], ['Modalidad', 'modalidad'], ['Tipo de participación', 'tipoParticipacion'], ['Tiempo', 'tiempo'], ['Días', 'dias'], ['Horarios', 'horarios'], ['Cómo nos conoció', 'conociste'], ['¿Cómo?', 'conocisteOtra']]]
+  ];
+  const resumenPorSecciones = (r, secciones) => {
+    const act = activos();
+    for (const [n, campos] of secciones) {
+      const sec = form.querySelector(`.paso[data-seccion="${n}"]`);
+      if (!act.includes(sec)) continue;
+      const h = document.createElement('h3'), b = document.createElement('button');
+      h.textContent = sec.dataset.titulo; b.type = 'button'; b.textContent = 'Editar';
+      b.addEventListener('click', () => ir(activos().indexOf(sec)));
+      h.append(b); r.append(h);
+      const dl = document.createElement('dl'); campos.forEach(([l, k]) => fila(dl, l, datos[k])); r.append(dl);
+    }
+  };
+  const pintaResumen = () => {
+    const r = document.getElementById('resumen'); r.textContent = '';
+    if (PROGRAMA_INTERES) { const dl = document.createElement('dl'); fila(dl, 'Programa de interés', PROGRAMA_INTERES); r.append(dl); }
+    if (esDonante()) { resumenPorSecciones(r, SECCIONES_D); return; }
+    if (esEquipo()) {
+      const areas = (datos.areas || '').split(SEP).filter(a => a && a !== EXPLORAR);
+      if (areas.length === 1) datos.primera = areas[0];
+      if (!activos().includes(pasoE('e6'))) delete datos.nivelesTxt;
+      resumenPorSecciones(r, SECCIONES_E); return;
+    }
+    if (esCaravana()) {
+      datos.fecha = datos.fechaTipo === 'Fecha específica' ? `Fecha específica: ${datos.fechaDia || ''}`
+        : datos.fechaTipo === 'Periodo aproximado' ? `Periodo aproximado: ${datos.fechaPeriodo || ''}` : datos.fechaTipo;
+      resumenPorSecciones(r, SECCIONES);
+    } else {
+      const dl = document.createElement('dl');
+      Object.entries({ interes: 'Interés', nombre: 'Nombre', organizacion: 'Organización', correo: 'Correo', whatsapp: 'WhatsApp', ubicacion: 'Ubicación', mensaje: 'Mensaje' }).forEach(([k, l]) => fila(dl, l, datos[k]));
+      r.append(dl);
+    }
+  };
+  const priv = document.getElementById('privacidad');
+  priv.addEventListener('change', () => document.getElementById('privacidadBox').classList.remove('falta'));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('enviar'), err = document.getElementById('errorEnvio');
+    err.textContent = '';
+    if (!priv.checked) {
+      document.getElementById('privacidadBox').classList.add('falta');
+      err.textContent = `Para enviar tu ${esDonante() ? 'propuesta' : esEquipo() ? 'registro' : 'solicitud'}, acepta el aviso de privacidad.`; priv.focus(); return;
+    }
+    datos.privacidad = 'Aceptado';
+    const menor = esEquipo() && datos.edad === 'Menor de 18 años';
+    if (esEquipo()) {
+      document.getElementById('finalTitulo').textContent = '¡Gracias por querer formar parte del equipo!';
+      document.getElementById('finalTexto').textContent = 'Recibimos tu registro. Te enviamos tu folio por correo y revisaremos tu perfil para contactarte cuando haya una oportunidad acorde a ti.'
+        + (menor ? ' Como eres menor de edad, también contactaremos a tu madre, padre o tutor para revisar y autorizar tu participación.' : '');
+    }
+    const fin = activos().length - 1;
+    const aviso = document.getElementById('finalAviso');
+    if (!ENDPOINT) {
+      document.getElementById('finalTitulo').textContent = 'Así se verá la confirmación';
+      document.getElementById('finalTexto').textContent = 'Esta es la vista previa: el formulario todavía no está conectado, así que no se envió nada.';
+      aviso.innerHTML = '<p class="aviso">Cuando publiquemos el sitio, cada solicitud se guardará en tu hoja de Google Sheets, te llegará un aviso a contacto@delbarrioaluniverso.org y la persona recibirá una respuesta automática.</p>';
+      ir(fin); return;
+    }
+    btn.disabled = true; btn.firstChild.textContent = 'Enviando… ';
+    try {
+      const envio = { ...datos, ruta: { A: 'caravana', D: 'donante', E: 'equipo', G: 'general' }[ruta()], website: form.website.value, pagina: location.href };
+      ['fechaTipo', 'fechaDia', 'fechaPeriodo'].forEach(k => delete envio[k]);
+      if (PROGRAMA_INTERES) envio.programaInteres = PROGRAMA_INTERES;
+      if (esEquipo()) {
+        /* Habilidades y conocimientos con su categoría, para las pestañas de filtros del registro */
+        envio.convocatorias = document.getElementById('convocatorias').checked ? 'Sí' : 'No';
+        envio.habilidadesDet = JSON.stringify(activos().includes(pasoE('e6')) ? habilidadesElegidas().map(x => ({ ...x, n: nivelesElegidos[x.c + '|' + x.h] })) : []);
+        envio.conocimientosDet = JSON.stringify([...pasoE('e4').querySelectorAll('.cat .chip[aria-pressed="true"]')].map(c => ({ c: c.dataset.c, v: c.dataset.v })));
+        Object.keys(envio).filter(k => /^niv\d+$/.test(k)).forEach(k => delete envio[k]);
+      }
+      await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(envio) });
+      ir(fin);
+    } catch (_) {
+      err.textContent = 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp al 56 1839 5439.';
+      btn.disabled = false; btn.firstChild.textContent = TEXTO_BOTON[ruta()];
+    }
+  });
+
+  habla(lista[0].dataset.frase); document.getElementById('atras').disabled = true;
+
+  /* Si llega desde un atajo (solicitud.html?interes=equipo), la opción ya va marcada; se puede cambiar */
+  {
+    const q = (new URLSearchParams(location.search).get('interes') || '').trim().toLowerCase();
+    const k = { caravana: 0, equipo: 1, donar: 2, a: 0, b: 1, c: 1, d: 2 }[q];
+    const op = k !== undefined && form.querySelectorAll('.op')[k];
+    if (op) { eligeInteres(op); document.getElementById('contInteres').hidden = false; setTimeout(() => habla('Ya marqué lo que elegiste; puedes cambiarlo o continuar.'), 400); }
+  }
+}
+</script>
+</body>
+</html>
